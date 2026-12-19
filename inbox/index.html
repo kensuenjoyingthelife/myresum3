@@ -72,7 +72,7 @@
     .empty { text-align: center; color: var(--muted); padding: 36px 16px; border: 1px dashed var(--border); border-radius: 8px; }
     .bnav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       background: var(--surface); border-top: 1px solid var(--border);
     }
     .bnav button {
@@ -163,7 +163,18 @@
       <div class="list" id="visList"></div>
     </section>
 
-    <!-- TAB 3: TRACKER -->
+    <!-- TAB 3: COMPANIES (ICS for OJT — 67 Partners) -->
+    <section id="tabCompanies" hidden>
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row" style="margin-bottom:8px;">
+          <div><h2>OJT Partner Companies</h2><p class="muted" id="coCount">Loading...</p></div>
+        </div>
+        <input id="coSearch" type="search" placeholder="Search company or representative..." />
+      </div>
+      <div class="list" id="coList"></div>
+    </section>
+
+    <!-- TAB 4: TRACKER -->
     <section id="tabTracker" hidden>
       <div class="card" style="margin-bottom:14px;">
         <h2 style="margin-bottom:4px;">OJT Application Tracker</h2>
@@ -258,6 +269,16 @@
           <p class="ok" id="profMsg" role="status"></p>
           <button type="submit" class="btn btn-green" style="width:100%;padding:9px;">Save Changes</button>
         </form>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+          <strong style="font-size:13px;">Default Application Message (Gmail)</strong>
+          <p class="muted" style="font-size:12px;margin:2px 0 6px;">Auto-used when emailing companies. Use [Company] &amp; [Representative].</p>
+          <textarea id="pCover" rows="5" style="width:100%;padding:9px 11px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:13px;resize:vertical;"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="button" class="btn btn-green" id="pCoverSave" style="flex:1;">Save Message</button>
+            <button type="button" class="btn" id="pCoverCopy" style="flex:1;">Copy Message</button>
+          </div>
+          <p class="ok" id="pCoverStatus" style="margin:4px 0 0;"></p>
+        </div>
         <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
           <div>
             <strong style="font-size:13px;">Biometric Login</strong>
@@ -290,6 +311,10 @@
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       <span>Visitors</span>
     </button>
+    <button type="button" data-tab="Companies">
+      <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9h.01M9 13h.01M9 17h.01"/></svg>
+      <span>Companies</span>
+    </button>
     <button type="button" data-tab="Tracker">
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
       <span>Tracker</span>
@@ -315,7 +340,7 @@
       const loginView = document.getElementById('loginView');
       const bnav = document.getElementById('bnav');
       const logoutBtn = document.getElementById('logoutBtn');
-      const tabs = { Inbox: document.getElementById('tabInbox'), Visitors: document.getElementById('tabVisitors'), Tracker: document.getElementById('tabTracker'), Profile: document.getElementById('tabProfile') };
+      const tabs = { Inbox: document.getElementById('tabInbox'), Visitors: document.getElementById('tabVisitors'), Companies: document.getElementById('tabCompanies'), Tracker: document.getElementById('tabTracker'), Profile: document.getElementById('tabProfile') };
       let user = null, filter = 'mine';
 
       try { const t = localStorage.getItem('inbox_theme'); if (t) html.dataset.theme = t; } catch {}
@@ -355,6 +380,7 @@
         bnav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
         if (name === 'Inbox') renderInbox();
         if (name === 'Visitors') renderVisitors();
+        if (name === 'Companies') renderCompanies();
         if (name === 'Tracker') renderTracker();
         if (name === 'Profile') renderProfile();
       }
@@ -445,8 +471,100 @@
         document.getElementById('pName').value = acc.name;
         document.getElementById('pPass').value = '';
         document.getElementById('profMsg').textContent = '';
+        document.getElementById('pCover').value = getCover();
+        document.getElementById('pCoverStatus').textContent = '';
         syncBioBtn();
       }
+
+      // Editable Application Message in Profile
+      function coverKey() { return 'ojt_cover_' + user; }
+      function getCover() {
+        const saved = localStorage.getItem(coverKey());
+        if (saved) return saved;
+        const acc = getAccs()[user];
+        return `Good day [Representative],\n\nI am ${acc.name}, a fourth-year BSIT student from Colegio de Montalban. I am writing to express my interest in applying for an OJT / Internship position at [Company].\n\nPortfolio: ${acc.site}\nResume: ${acc.resWeb}\n\nThank you very much for your time and consideration.\n\nBest regards,\n${acc.name}`;
+      }
+      document.getElementById('pCoverSave').addEventListener('click', () => {
+        localStorage.setItem(coverKey(), document.getElementById('pCover').value);
+        document.getElementById('pCoverStatus').textContent = 'Message saved!';
+      });
+      document.getElementById('pCoverCopy').addEventListener('click', () => {
+        navigator.clipboard?.writeText(document.getElementById('pCover').value);
+        document.getElementById('pCoverStatus').textContent = 'Copied to clipboard!';
+      });
+
+      // Companies tab (67 ICS for OJT partners from companies.csv)
+      let allCompanies = null;
+      function parseCsv(text) {
+        const rows = []; let row = [], val = '', q = false;
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (q) { if (c === '"' && text[i + 1] === '"') { val += '"'; i++; } else if (c === '"') q = false; else val += c; }
+          else if (c === '"') q = true;
+          else if (c === ',') { row.push(val.trim()); val = ''; }
+          else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(val.trim()); if (row.some(Boolean)) rows.push(row); row = []; val = ''; }
+          else val += c;
+        }
+        if (val || row.length) { row.push(val.trim()); rows.push(row); }
+        return rows.slice(1).filter((r) => r[1]).map((r) => ({ no: r[0], name: r[1], rep: r[2] || 'HR Representative', contact: r[3] || '', moa: r[4] || '' }));
+      }
+      async function renderCompanies() {
+        const list = document.getElementById('coList');
+        if (!allCompanies) {
+          list.innerHTML = SK_HTML;
+          try {
+            const r = await fetch('companies.csv');
+            allCompanies = parseCsv(await r.text());
+          } catch { allCompanies = []; }
+        }
+        const q = (document.getElementById('coSearch').value || '').toLowerCase();
+        const tracked = new Set(JSON.parse(localStorage.getItem(trkKey()) || '[]').map((t) => t.co.toLowerCase()));
+        const filtered = allCompanies.filter((c) => !q || c.name.toLowerCase().includes(q) || c.rep.toLowerCase().includes(q));
+        document.getElementById('coCount').textContent = `${filtered.length} of ${allCompanies.length} partner companies`;
+        if (!filtered.length) { list.innerHTML = '<div class="empty">No matching companies found.</div>'; return; }
+        list.innerHTML = filtered.map((c, idx) => {
+          const isTrk = tracked.has(c.name.toLowerCase());
+          return `<article class="msg">
+            <div class="row" style="margin:0;"><strong>${esc(c.no)}. ${esc(c.name)}</strong>${isTrk ? '<span class="badge" style="color:#3fb950;border-color:#3fb950;">Applied</span>' : ''}</div>
+            <div class="meta">${esc(c.rep)}${c.moa ? ' · MOA: ' + esc(c.moa) : ''}${c.contact ? ' · ' + esc(c.contact) : ''}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+              <button type="button" class="btn btn-green" data-co-mail="${idx}">Send Gmail</button>
+              <button type="button" class="btn" data-co-copy="${idx}">Copy Message</button>
+              <button type="button" class="btn" data-co-trk="${idx}">${isTrk ? 'Tracked' : '+ Track'}</button>
+            </div>
+          </article>`;
+        }).join('');
+        list._items = filtered;
+      }
+      document.getElementById('coSearch').addEventListener('input', renderCompanies);
+      document.getElementById('coList').addEventListener('click', (e) => {
+        const list = document.getElementById('coList');
+        const items = list._items || [];
+        const mi = e.target.getAttribute('data-co-mail'), ci = e.target.getAttribute('data-co-copy'), ti = e.target.getAttribute('data-co-trk');
+        function buildMsg(c) { return getCover().replace(/\[Company\]/gi, c.name).replace(/\[Representative\]/gi, c.rep); }
+        function addTrack(c) {
+          const arr = JSON.parse(localStorage.getItem(trkKey()) || '[]');
+          if (!arr.some((t) => t.co.toLowerCase() === c.name.toLowerCase())) {
+            arr.unshift({ id: Date.now(), co: c.name, st: 'Applied', dt: new Date().toLocaleDateString() });
+            localStorage.setItem(trkKey(), JSON.stringify(arr));
+          }
+        }
+        if (mi !== null) {
+          const c = items[+mi]; if (!c) return;
+          addTrack(c); renderCompanies();
+          const su = `OJT / Internship Application — ${getAccs()[user].name}`;
+          const body = buildMsg(c);
+          location.href = `mailto:?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+        } else if (ci !== null) {
+          const c = items[+ci]; if (!c) return;
+          navigator.clipboard?.writeText(buildMsg(c));
+          e.target.textContent = 'Copied!';
+          setTimeout(() => { e.target.textContent = 'Copy Message'; }, 1400);
+        } else if (ti !== null) {
+          const c = items[+ti]; if (!c) return;
+          addTrack(c); renderCompanies();
+        }
+      });
 
       // Real PDF download to Android File Manager (Documents) + confirmation popup card
       const dlModal = document.getElementById('dlModal');
