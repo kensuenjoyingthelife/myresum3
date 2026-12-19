@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   var b=document.body,t=document.getElementById('flToggle'),l=document.getElementById('flLabel'),d=document.getElementById('flDark'),tc=document.getElementById('flTorch');
   if(!t)return;
   var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0;
@@ -214,43 +214,52 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   }
 })();
 
-/* ---- Khent Circular Progress Skills ---- */
+/* ---- Khent Texture Progress Skills (5 per page, smooth cross-slide) ---- */
 (function(){
   var g=document.getElementById('khentSkillsGrid');if(!g)return;
   var items=[
-    ['Adaptability and Flexibility',96,'Personal','#4ade80'],
-    ['Willingness to Learn',96,'Personal','#38bdf8'],
-    ['Time Management',90,'Professional','#facc15'],
-    ['Communication Skills',92,'Personal','#f472b6'],
-    ['Teamwork and Collaboration',96,'Personal','#a78bfa'],
-    ['Problem-Solving',88,'Professional','#fb923c'],
-    ['Critical Thinking',86,'Professional','#34d399'],
-    ['Attention to Detail',90,'Professional','#60a5fa'],
-    ['Initiative and Self-Motivation',96,'Personal','#4ade80'],
-    ['Fast Learner',94,'Personal','#facc15'],
-    ['Open to New Challenges',96,'Personal','#c084fc'],
-    ['Basic Computer Literacy',92,'Technical','#38bdf8'],
-    ['Basic Troubleshooting',84,'Technical','#fb923c'],
-    ['AI Tools Proficiency',90,'Technical','#f472b6'],
-    ['AI-Assisted Research & Docs',88,'Technical','#a78bfa'],
-    ['Basic Prompt Engineering',82,'Technical','#34d399']
+    ['Adaptability and Flexibility',96,'#4ade80'],
+    ['Willingness to Learn',96,'#38bdf8'],
+    ['Time Management',90,'#facc15'],
+    ['Communication Skills',92,'#f472b6'],
+    ['Teamwork and Collaboration',96,'#a78bfa'],
+    ['Problem-Solving',88,'#fb923c'],
+    ['Critical Thinking',86,'#34d399'],
+    ['Attention to Detail',90,'#60a5fa'],
+    ['Initiative and Self-Motivation',96,'#4ade80'],
+    ['Fast Learner',94,'#facc15'],
+    ['Open to New Challenges',96,'#c084fc'],
+    ['Basic Computer Literacy',92,'#38bdf8'],
+    ['Basic Troubleshooting',84,'#fb923c'],
+    ['AI Tools Proficiency',90,'#f472b6'],
+    ['AI-Assisted Research & Docs',88,'#a78bfa'],
+    ['Basic Prompt Engineering',82,'#34d399']
   ];
-  var C=2*Math.PI*28;
-  g.innerHTML=items.map(function(s){
-    return '<article class="skl-card" data-pct="'+s[1]+'" style="--sc:'+s[3]+'"><div class="skl-ring"><svg viewBox="0 0 64 64"><circle class="skl-bg" cx="32" cy="32" r="28"/><circle class="skl-fg" cx="32" cy="32" r="28" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'"/></svg><span class="skl-pct">0%</span></div><div class="skl-info"><h3>'+s[0]+'</h3><small>'+s[2]+' Skill</small></div></article>';
+  var per=5,pages=[];
+  for(var i=0;i<items.length;i+=per)pages.push(items.slice(i,i+per));
+  g.innerHTML=pages.map(function(pg){
+    return '<div class="skl-page">'+pg.map(function(s){
+      return '<article class="tx-card" style="--sc:'+s[2]+'"><div class="tx-top"><h3>'+s[0]+'</h3><span>'+s[1]+'%</span></div><div class="tx-track"><div class="tx-fill" data-w="'+s[1]+'"></div></div></article>';
+    }).join('')+'</div>';
   }).join('');
-  function anim(card){
-    var target=+card.dataset.pct,fg=card.querySelector('.skl-fg'),txt=card.querySelector('.skl-pct');
-    fg.style.strokeDashoffset=(C*(1-target/100)).toFixed(1);
-    var t0=performance.now();
-    function step(now){var p=Math.min(1,(now-t0)/950);txt.textContent=Math.round(target*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(step)}
-    requestAnimationFrame(step);
+  var pgEls=Array.from(g.querySelectorAll('.skl-page')),cur=0;
+  var nav=document.createElement('div');nav.className='tx-nav';
+  nav.innerHTML='<button type="button" id="skPrev">&lt; Prev</button><span class="tx-info" id="skInfo"></span><button type="button" id="skNext">Next &gt;</button>';
+  g.parentNode.appendChild(nav);
+  var info=nav.querySelector('#skInfo');
+  function show(n){
+    cur=(n+pgEls.length)%pgEls.length;
+    pgEls.forEach(function(el,idx){
+      var on=idx===cur;
+      el.classList.toggle('active',on);
+      el.querySelectorAll('.tx-fill').forEach(function(f){f.style.width=on?f.dataset.w+'%':'0%'});
+    });
+    info.textContent=(cur+1)+' / '+pgEls.length;
   }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){anim(e.target);io.unobserve(e.target)}})},{threshold:0.15});
-  g.querySelectorAll('.skl-card').forEach(function(c){io.observe(c)});
+  nav.querySelector('#skPrev').addEventListener('click',function(){show(cur-1)});
+  nav.querySelector('#skNext').addEventListener('click',function(){show(cur+1)});
+  show(0);
 })();
-
-
 /* ---- About Me mobile Next carousel (loops endlessly) ---- */
 (function(){
   var sec=document.getElementById('about');if(!sec)return;

@@ -378,3 +378,20 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
     z-index:2!important;
   }
 }
+
+/* Texture Progress Skills (5 per page, smooth cross-slide, no blink) */
+.skl-grid{display:grid!important;grid-template-columns:1fr!important;position:relative!important}
+.skl-page{grid-area:1 / 1;display:grid;gap:16px;opacity:0;pointer-events:none;transform:translateX(24px) scale(.97);transition:opacity 260ms cubic-bezier(.23,1,.32,1),transform 260ms cubic-bezier(.23,1,.32,1)}
+.skl-page.active{opacity:1;pointer-events:auto;transform:translateX(0) scale(1);z-index:2}
+.tx-card{padding:18px 20px;border-radius:14px;background:rgba(18,19,24,.9);border:1px solid rgba(255,255,255,.2);display:grid;gap:10px}
+.tx-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tx-top h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#f8f9fa}
+.tx-top span{font-size:14px;font-weight:700;color:var(--sc,#4ade80);white-space:nowrap}
+.tx-track{height:14px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.tx-fill{height:100%;width:0;border-radius:999px;background-color:var(--sc,#4ade80);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 8px,transparent 8px 16px);background-size:22.6px 22.6px;animation:txStripe 1s linear infinite;transition:width 700ms cubic-bezier(.23,1,.32,1)}
+@keyframes txStripe{from{background-position:0 0}to{background-position:22.6px 0}}
+.tx-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.tx-nav button{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#111215;color:#f8f9fa;border:1px solid rgba(255,255,255,.35);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.tx-nav button:active{transform:scale(.97)}
+.tx-info{font-size:13px;color:#cbd5e1;min-width:52px;text-align:center}
+@media(prefers-reduced-motion:reduce){.tx-fill{animation:none}}
