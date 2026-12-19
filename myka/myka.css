@@ -598,3 +598,21 @@ html,body{overflow-x:clip}
   .c-form{padding:18px}
   .c-form input,.c-form textarea{font-size:16px}
 }
+
+/* Scroll-reveal animation */
+.sr{opacity:0;transform:translateY(22px) scale(.98);transition:opacity 280ms cubic-bezier(.23,1,.32,1),transform 280ms cubic-bezier(.23,1,.32,1)}
+.sr.in{opacity:1;transform:none}
+
+/* Skeleton loading overlay */
+.sk-wrap{position:fixed;inset:0;z-index:99999;background:#02060E;padding:clamp(24px,4.5vw,72px);display:grid;gap:28px;align-content:start;transition:opacity 240ms cubic-bezier(.23,1,.32,1)}
+.sk-wrap.done{opacity:0;pointer-events:none}
+.sk-bar,.sk-box,.sk-line{border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.06) 75%);background-size:200% 100%;animation:skShimmer 1.2s linear infinite}
+.sk-top{display:flex;justify-content:space-between;align-items:center}.sk-top .sk-bar{height:24px;width:120px}
+.sk-hero{display:grid;grid-template-columns:1.4fr .7fr;gap:40px;margin-top:24px}
+.sk-col{display:grid;gap:14px;align-content:center}
+.sk-line{height:18px;width:100%}.sk-line.w60{width:60%;height:42px}.sk-line.w40{width:40%}.sk-line.w80{width:80%}
+.sk-box{aspect-ratio:3/4;max-width:340px;width:100%;justify-self:center;border-radius:18px}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk-grid .sk-box{aspect-ratio:16/7;max-width:none;border-radius:12px}
+@keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(max-width:860px){.sk-hero,.sk-grid{grid-template-columns:1fr}}

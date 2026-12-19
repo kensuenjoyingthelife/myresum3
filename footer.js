@@ -183,3 +183,13 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
     a.addEventListener('click',function(){if(btn&&pnl&&!pnl.hidden)btn.click()});
   });
 })();
+
+/* ---- Skeleton loading overlay ---- */
+(function(){
+  var sk=document.createElement('div');sk.className='sk-wrap';sk.setAttribute('aria-hidden','true');
+  sk.innerHTML='<div class="sk-top"><div class="sk-bar"></div><div class="sk-bar"></div><div class="sk-bar"></div></div><div class="sk-hero"><div class="sk-col"><div class="sk-line w40"></div><div class="sk-line w60"></div><div class="sk-line w80"></div><div class="sk-line"></div></div><div class="sk-box"></div></div><div class="sk-grid"><div class="sk-box"></div><div class="sk-box"></div><div class="sk-box"></div><div class="sk-box"></div></div>';
+  document.body.appendChild(sk);
+  function hide(){sk.classList.add('done');setTimeout(function(){sk.remove()},260)}
+  if(document.readyState==='complete')setTimeout(hide,320);
+  else{addEventListener('load',function(){setTimeout(hide,280)},{once:true});setTimeout(hide,900)}
+})();
