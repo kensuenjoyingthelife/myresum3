@@ -3,109 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OJT Inbox — GitHub Theme</title>
+  <title>OJT Inbox — App</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #2f81f7;
-      --green: #238636;
-      --green-hover: #2ea043;
-      --danger: #f85149;
+      --bg: #0d1117; --surface: #161b22; --border: #30363d;
+      --text: #e6edf3; --muted: #8b949e; --accent: #2f81f7;
+      --green: #238636; --green-h: #2ea043; --warn: #eab308; --danger: #f85149;
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     html[data-theme="light"] {
-      --bg: #ffffff;
-      --surface: #f6f8fa;
-      --border: #94a3b8;
-      --text: #1f2328;
-      --muted: #57606a;
-      --accent: #0969da;
-      --green: #1f883d;
-      --green-hover: #1a7f37;
-      --danger: #cf222e;
+      --bg: #ffffff; --surface: #f6f8fa; --border: #94a3b8;
+      --text: #1f2328; --muted: #57606a; --accent: #0969da;
+      --green: #1f883d; --green-h: #1a7f37; --warn: #ca8a04; --danger: #cf222e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
+      min-height: 100dvh; background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 14px; line-height: 1.5; padding-bottom: 72px;
       transition: background-color 200ms var(--ease), color 200ms var(--ease);
     }
     header {
-      position: sticky; top: 0; z-index: 10;
+      position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
-    .brand svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
-    .actions { display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+    .brand svg, .btn svg, .bnav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .actions { display: flex; gap: 8px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface); color: var(--text);
-      font: inherit; font-weight: 500; font-size: 13px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font: inherit; font-weight: 500; font-size: 13px;
+      text-decoration: none; cursor: pointer;
       transition: transform 140ms var(--ease), background-color 180ms var(--ease);
     }
     .btn:active { transform: scale(0.97); }
     .btn:hover { background: rgba(139, 148, 158, 0.14); }
     .btn-green { background: var(--green); border-color: transparent; color: #fff; }
-    .btn-green:hover { background: var(--green-hover); }
-    .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    .wrap { width: min(760px, 100%); margin: 0 auto; padding: 24px 16px 48px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-    }
+    .btn-green:hover { background: var(--green-h); }
+    .wrap { width: min(760px, 100%); margin: 0 auto; padding: 18px 16px 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
     .login-card { max-width: 380px; margin: 40px auto 0; }
-    .login-card h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
-    .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+    h2 { font-size: 17px; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 5px; }
     input {
-      width: 100%; padding: 8px 12px; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font: inherit; font-size: 14px;
+      width: 100%; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font: inherit; font-size: 14px;
     }
     input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 129, 247, 0.2); }
     .err { color: var(--danger); font-size: 13px; min-height: 18px; margin: 8px 0 4px; }
-
-    .inbox-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
-    }
-    .tabs { display: flex; gap: 6px; }
-    .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .ok { color: #3fb950; font-size: 13px; min-height: 18px; margin: 8px 0 4px; }
+    .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat b { display: block; font-size: 22px; line-height: 1.1; margin-bottom: 2px; }
+    .stat small { color: var(--muted); font-size: 12px; }
     .list { display: grid; gap: 10px; }
-    .msg {
-      border: 1px solid var(--border); border-radius: 8px;
-      background: var(--surface); padding: 14px 16px;
-      display: grid; gap: 6px;
-    }
+    .msg { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 14px; display: grid; gap: 6px; }
     .msg.unread { border-left: 3px solid var(--accent); }
-    .msg-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
-    .msg-co { font-weight: 600; font-size: 15px; }
-    .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; padding: 2px 8px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--muted); text-transform: uppercase;
+    .badge { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-transform: uppercase; }
+    .meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+    .bars { display: flex; gap: 4px; margin-top: 4px; }
+    .bars i { height: 5px; width: 16px; border-radius: 999px; background: var(--border); }
+    .bars i.on { background: var(--warn); }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; border: 1px dashed var(--border); border-radius: 8px; }
+    .bnav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--surface); border-top: 1px solid var(--border);
     }
-    .msg-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); }
-    .msg-body { white-space: pre-wrap; font-size: 14px; color: var(--text); margin-top: 2px; }
-    .msg-actions { display: flex; gap: 8px; margin-top: 6px; }
-    .empty { text-align: center; color: var(--muted); padding: 40px 16px; border: 1px dashed var(--border); border-radius: 8px; }
+    .bnav button {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 10px 6px; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .bnav button.active { color: var(--accent); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -113,13 +88,9 @@
   <header>
     <div class="brand">
       <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
-      <span>OJT Inbox</span>
+      <span id="appTitle">OJT Inbox</span>
     </div>
     <div class="actions">
-      <button type="button" class="btn" id="notifyBtn" title="Enable Notifications">
-        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-        <span id="notifyLbl">Alerts</span>
-      </button>
       <button type="button" class="btn" id="themeBtn" aria-label="Toggle theme">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
@@ -128,164 +99,253 @@
   </header>
 
   <main class="wrap">
+    <!-- LOGIN -->
     <section class="card login-card" id="loginView">
       <h1>Sign in to OJT Inbox</h1>
-      <p>View incoming internship inquiries for Khent &amp; Myka.</p>
+      <p class="muted" style="margin-bottom:14px;">Manage internship inquiries, visitors, and your resume.</p>
       <form id="loginForm" novalidate>
         <label for="u">Username</label>
-        <input id="u" name="username" type="text" autocomplete="username" placeholder="khent or myka" required />
+        <input id="u" type="text" autocomplete="username" placeholder="khent or myka" required />
         <label for="p">Password</label>
-        <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        <input id="p" type="password" autocomplete="current-password" placeholder="Enter password" required />
         <p class="err" id="loginErr" role="alert"></p>
-        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;padding:9px;">Sign in</button>
+        <button type="submit" class="btn btn-green" style="width:100%;padding:9px;">Sign in</button>
       </form>
     </section>
 
-    <section id="inboxView" hidden>
-      <div class="inbox-head">
-        <div>
-          <h2 id="welcomeTitle" style="font-size:18px;font-weight:600;">Inbox</h2>
-          <p class="msg-meta" id="inboxCount">0 inquiries</p>
-        </div>
-        <div class="tabs">
-          <button type="button" class="btn tab active" data-filter="mine">Mine</button>
-          <button type="button" class="btn tab" data-filter="all">All</button>
+    <!-- TAB 1: INBOX -->
+    <section id="tabInbox" hidden>
+      <div class="row">
+        <div><h2 id="inboxHeading">Inbox</h2><p class="meta" id="inboxCount">0 inquiries</p></div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn" data-f="mine">Mine</button>
+          <button type="button" class="btn" data-f="all">All</button>
         </div>
       </div>
       <div class="list" id="msgList"></div>
     </section>
+
+    <!-- TAB 2: VISITORS -->
+    <section id="tabVisitors" hidden>
+      <div class="row">
+        <div><h2>Visitors</h2><p class="muted">Device, referrer, farthest section &amp; clicks</p></div>
+        <button type="button" class="btn" id="refreshVis">Refresh</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="vToday">0</b><small>Today</small></div>
+        <div class="stat"><b id="vTotal">0</b><small>Total visits</small></div>
+        <div class="stat"><b id="vClicks">0</b><small>Link clicks</small></div>
+      </div>
+      <div class="list" id="visList"></div>
+    </section>
+
+    <!-- TAB 3: PROFILE -->
+    <section id="tabProfile" hidden>
+      <div class="card" style="margin-bottom:14px;">
+        <h2 id="profName" style="margin-bottom:4px;">Profile</h2>
+        <p class="muted" style="margin-bottom:14px;">Your live website portfolio &amp; downloadable PDF resume.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Open Website Portfolio</a>
+          <a class="btn" id="profPdf" href="Khent-Resume.pdf" download>Download PDF Resume</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:4px;">Account Settings</h2>
+        <p class="muted" style="margin-bottom:10px;">Update your display name or password on this device.</p>
+        <form id="profForm" novalidate>
+          <label for="pName">Display Name</label>
+          <input id="pName" type="text" required />
+          <label for="pPass">New Password</label>
+          <input id="pPass" type="password" placeholder="Leave blank to keep current password" />
+          <p class="ok" id="profMsg" role="status"></p>
+          <button type="submit" class="btn btn-green" style="width:100%;padding:9px;">Save Changes</button>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <nav class="bnav" id="bnav" hidden aria-label="App navigation">
+    <button type="button" class="active" data-tab="Inbox">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+      <span>Inbox</span>
+    </button>
+    <button type="button" data-tab="Visitors">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>Visitors</span>
+    </button>
+    <button type="button" data-tab="Profile">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
 
   <script>
     (function () {
-      const USERS = { khent: '!123Qw', myka: '!123Qw' };
+      const DEF = {
+        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', pdf: 'Khent-Resume.pdf' },
+        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', pdf: 'Myka-Resume.pdf' }
+      };
+      function getAccs() {
+        try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('ojt_accounts') || '{}')); } catch { return DEF; }
+      }
+      function saveAccs(a) { try { localStorage.setItem('ojt_accounts', JSON.stringify(a)); } catch {} }
+
       const html = document.documentElement;
       const loginView = document.getElementById('loginView');
-      const inboxView = document.getElementById('inboxView');
+      const bnav = document.getElementById('bnav');
       const logoutBtn = document.getElementById('logoutBtn');
-      const msgList = document.getElementById('msgList');
-      const inboxCount = document.getElementById('inboxCount');
-      const welcomeTitle = document.getElementById('welcomeTitle');
-      const notifyLbl = document.getElementById('notifyLbl');
-      let currentUser = null, filter = 'mine';
+      const tabs = { Inbox: document.getElementById('tabInbox'), Visitors: document.getElementById('tabVisitors'), Profile: document.getElementById('tabProfile') };
+      let user = null, filter = 'mine';
 
-      try {
-        const t = localStorage.getItem('inbox_theme');
-        if (t) html.dataset.theme = t;
-      } catch {}
-
+      try { const t = localStorage.getItem('inbox_theme'); if (t) html.dataset.theme = t; } catch {}
       document.getElementById('themeBtn').addEventListener('click', () => {
         const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
         html.dataset.theme = next;
         try { localStorage.setItem('inbox_theme', next); } catch {}
       });
 
-      function updateNotifyLabel() {
-        if (!('Notification' in window)) { notifyLbl.textContent = 'No Alerts'; return; }
-        notifyLbl.textContent = Notification.permission === 'granted' ? 'Alerts On' : 'Alerts';
-      }
-      updateNotifyLabel();
+      const SB_URL = 'https://wszebusbgqmowertoxbv.supabase.co/rest/v1';
+      const SB_KEY = 'sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1';
+      const SB_H = { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+      let lastSeenId = 0;
 
-      document.getElementById('notifyBtn').addEventListener('click', () => {
-        if (!('Notification' in window)) return;
-        Notification.requestPermission().then(updateNotifyLabel);
-      });
-
-      function loadInquiries() {
-        try { return JSON.parse(localStorage.getItem('ojt_inquiries') || '[]'); } catch { return []; }
-      }
-      function saveInquiries(arr) {
-        try { localStorage.setItem('ojt_inquiries', JSON.stringify(arr)); } catch {}
+      function esc(s) { return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+      async function sbGet(path) {
+        const r = await fetch(SB_URL + path, { headers: SB_H });
+        return r.ok ? r.json() : [];
       }
 
-      function render() {
-        if (!currentUser) return;
-        const all = loadInquiries();
-        const items = filter === 'all' ? all : all.filter((m) => m.to === currentUser);
-        inboxCount.textContent = `${items.length} ${items.length === 1 ? 'inquiry' : 'inquiries'}`;
-        if (!items.length) {
-          msgList.innerHTML = '<div class="empty">No internship inquiries yet. New submissions from your portfolio will appear here.</div>';
-          return;
-        }
-        msgList.innerHTML = items.map((m) => {
-          const dt = new Date(m.at).toLocaleString();
-          return `<article class="msg ${m.read ? '' : 'unread'}" data-id="${m.id}">
-            <div class="msg-top">
-              <span class="msg-co">${esc(m.company)}</span>
-              <span class="badge">${esc(m.to)}</span>
-            </div>
-            <div class="msg-meta">${esc(m.email)} &middot; ${esc(dt)}</div>
-            <div class="msg-body">${esc(m.message)}</div>
-            <div class="msg-actions">
+      async function notifyNew(m) {
+        const title = `New Inquiry (${m.recipient.toUpperCase()})`;
+        const body = `${m.company} — ${m.email}`;
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+            const LN = window.Capacitor.Plugins.LocalNotifications;
+            await LN.requestPermissions();
+            await LN.schedule({ notifications: [{ id: Number(m.id) || Date.now(), title, body, schedule: { at: new Date(Date.now() + 200) } }] });
+            return;
+          }
+        } catch {}
+        if (window.Notification && Notification.permission === 'granted') new Notification(title, { body });
+      }
+
+      function showTab(name) {
+        Object.keys(tabs).forEach((k) => { tabs[k].hidden = k !== name; });
+        bnav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+        if (name === 'Inbox') renderInbox();
+        if (name === 'Visitors') renderVisitors();
+        if (name === 'Profile') renderProfile();
+      }
+      bnav.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+      async function renderInbox(silent) {
+        const list = document.getElementById('msgList');
+        if (!silent) list.innerHTML = '<div class="empty">Loading inquiries...</div>';
+        try {
+          const all = await sbGet('/ojt_inquiries?select=*&order=created_at.desc&limit=100');
+          if (all.length && lastSeenId && all[0].id > lastSeenId) notifyNew(all[0]);
+          if (all.length) lastSeenId = Math.max(lastSeenId, all[0].id);
+          const items = filter === 'all' ? all : all.filter((m) => m.recipient === user);
+          document.getElementById('inboxCount').textContent = `${items.length} ${items.length === 1 ? 'inquiry' : 'inquiries'}`;
+          if (!items.length) { list.innerHTML = '<div class="empty">No internship inquiries yet.</div>'; return; }
+          list.innerHTML = items.map((m) => `<article class="msg ${m.is_read ? '' : 'unread'}">
+            <div class="row" style="margin:0;"><strong style="font-size:15px;">${esc(m.company)}</strong><span class="badge">${esc(m.recipient)}</span></div>
+            <div class="meta">${esc(m.email)} &middot; ${esc(new Date(m.created_at).toLocaleString())}</div>
+            <div style="white-space:pre-wrap;">${esc(m.message)}</div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
               <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Inquiry — ' + m.company)}">Reply</a>
-              <button type="button" class="btn" data-read="${m.id}">${m.read ? 'Mark unread' : 'Mark read'}</button>
               <button type="button" class="btn" data-del="${m.id}">Delete</button>
             </div>
-          </article>`;
-        }).join('');
-      }
-
-      function esc(s) {
-        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      msgList.addEventListener('click', (e) => {
-        const readId = e.target.getAttribute('data-read');
-        const delId = e.target.getAttribute('data-del');
-        if (readId) {
-          const arr = loadInquiries().map((m) => String(m.id) === readId ? { ...m, read: !m.read } : m);
-          saveInquiries(arr); render();
-        } else if (delId) {
-          const arr = loadInquiries().filter((m) => String(m.id) !== delId);
-          saveInquiries(arr); render();
+          </article>`).join('');
+        } catch {
+          if (!silent) list.innerHTML = '<div class="empty">Could not load from Supabase. Check internet connection.</div>';
         }
+      }
+      document.getElementById('msgList').addEventListener('click', async (e) => {
+        const id = e.target.getAttribute('data-del');
+        if (!id) return;
+        await fetch(SB_URL + '/ojt_inquiries?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: SB_H });
+        renderInbox();
+      });
+      document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.f; renderInbox(); }));
+
+      async function renderVisitors() {
+        const list = document.getElementById('visList');
+        list.innerHTML = '<div class="empty">Loading visitors...</div>';
+        try {
+          const all = await sbGet('/ojt_visitors?select=*&order=created_at.desc&limit=100');
+          const todayStr = new Date().toDateString();
+          const today = all.filter((v) => new Date(v.created_at).toDateString() === todayStr).length;
+          const clicks = all.reduce((s, v) => s + (v.clicks ? v.clicks.length : 0), 0);
+          document.getElementById('vToday').textContent = today;
+          document.getElementById('vTotal').textContent = all.length;
+          document.getElementById('vClicks').textContent = clicks;
+          if (!all.length) { list.innerHTML = '<div class="empty">No visitors recorded yet.</div>'; return; }
+          list.innerHTML = all.map((v) => {
+            const bars = [1, 2, 3, 4, 5, 6].map((n) => `<i class="${n <= (v.depth || 1) ? 'on' : ''}"></i>`).join('');
+            const clk = v.clicks && v.clicks.length ? `<div class="meta">Clicked: ${esc(v.clicks.join(', '))}</div>` : '';
+            return `<article class="msg">
+              <div class="row" style="margin:0;"><strong>${esc(v.vid)}</strong><span class="badge">${esc(v.site)} &middot; ${esc(v.farthest)}</span></div>
+              <div class="meta">${esc(v.device)} &middot; from ${esc(v.referrer || 'Direct')} &middot; ${v.dur || 0}s</div>
+              <div class="bars">${bars}</div>
+              ${clk}
+            </article>`;
+          }).join('');
+        } catch {
+          list.innerHTML = '<div class="empty">Could not load visitors from Supabase.</div>';
+        }
+      }
+      document.getElementById('refreshVis').addEventListener('click', renderVisitors);
+      setInterval(() => { if (user && !tabs.Inbox.hidden) renderInbox(true); }, 10000);
+
+      function renderProfile() {
+        const acc = getAccs()[user];
+        document.getElementById('profName').textContent = acc.name;
+        document.getElementById('profSite').href = acc.site;
+        const pdf = document.getElementById('profPdf');
+        pdf.href = acc.pdf;
+        pdf.setAttribute('download', acc.pdf);
+        document.getElementById('pName').value = acc.name;
+        document.getElementById('pPass').value = '';
+        document.getElementById('profMsg').textContent = '';
+      }
+
+      document.getElementById('profForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const accs = getAccs();
+        const name = document.getElementById('pName').value.trim();
+        const pass = document.getElementById('pPass').value;
+        if (name) accs[user].name = name;
+        if (pass) accs[user].pass = pass;
+        saveAccs(accs);
+        renderProfile();
+        document.getElementById('profMsg').textContent = 'Saved successfully.';
       });
 
-      document.querySelectorAll('.tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          filter = btn.dataset.filter;
-          render();
-        });
-      });
-
-      function showInbox(user) {
-        currentUser = user;
-        try { sessionStorage.setItem('inbox_user', user); } catch {}
-        welcomeTitle.textContent = `${user.charAt(0).toUpperCase() + user.slice(1)}'s Inbox`;
-        loginView.hidden = true;
-        inboxView.hidden = false;
-        logoutBtn.hidden = false;
-        render();
+      function enter(u) {
+        user = u;
+        try { sessionStorage.setItem('inbox_user', u); } catch {}
+        loginView.hidden = true; bnav.hidden = false; logoutBtn.hidden = false;
+        document.getElementById('appTitle').textContent = getAccs()[u].name.split(' ')[0] + ' · OJT App';
+        showTab('Inbox');
       }
 
       document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('u').value.trim().toLowerCase();
         const p = document.getElementById('p').value;
-        const err = document.getElementById('loginErr');
-        if (!USERS[u] || USERS[u] !== p) { err.textContent = 'Invalid username or password.'; return; }
-        err.textContent = '';
-        showInbox(u);
+        const accs = getAccs();
+        if (!accs[u] || accs[u].pass !== p) { document.getElementById('loginErr').textContent = 'Invalid username or password.'; return; }
+        document.getElementById('loginErr').textContent = '';
+        enter(u);
       });
-
       logoutBtn.addEventListener('click', () => {
-        currentUser = null;
-        try { sessionStorage.removeItem('inbox_user'); } catch {}
-        inboxView.hidden = true;
-        loginView.hidden = false;
-        logoutBtn.hidden = true;
+        user = null; try { sessionStorage.removeItem('inbox_user'); } catch {}
+        Object.values(tabs).forEach((t) => { t.hidden = true; });
+        bnav.hidden = true; logoutBtn.hidden = true; loginView.hidden = false;
       });
-
-      try {
-        const saved = sessionStorage.getItem('inbox_user');
-        if (saved && USERS[saved]) showInbox(saved);
-      } catch {}
-
-      addEventListener('storage', (e) => {
-        if (e.key === 'ojt_inquiries' && currentUser) render();
-      });
+      try { const s = sessionStorage.getItem('inbox_user'); if (s && getAccs()[s]) enter(s); } catch {}
     })();
   </script>
 </body>
