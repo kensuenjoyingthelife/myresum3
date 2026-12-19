@@ -552,3 +552,18 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .tx-fill::after{
   background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.9) 50%,transparent 100%)!important;
 }
+
+/* Keep green pulse dot vertically centered on the left of the status pill */
+.live-status{display:inline-flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important}
+.live-status .pulse-wrap{flex:none!important}
+.status-label{white-space:nowrap!important;font-size:clamp(10px,2.9vw,13.5px)!important}
+
+/* Mobile-only collapsible Social Media toggle button */
+.ft-social-toggle{display:none;width:100%;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.32);color:#f8f9fa;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 180ms cubic-bezier(.23,1,.32,1)}
+.ft-social-toggle:active{transform:scale(.97)}
+.ft-social-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+.ft-social-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media(max-width:760px){
+  .ft-social-toggle{display:flex!important}
+  .ft-social.mob-hidden{display:none!important}
+}

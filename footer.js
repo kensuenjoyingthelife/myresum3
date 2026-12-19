@@ -308,3 +308,18 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   }
   requestAnimationFrame(sync);
 })();
+
+/* ---- Mobile-only collapsible Social Media list ---- */
+(function(){
+  var soc=document.querySelector('.ft-social');if(!soc)return;
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='ft-social-toggle';
+  btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='<span>YOU WANT TO CHECK MY SOCIAL MEDIA?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  soc.parentNode.insertBefore(btn,soc);
+  soc.classList.add('mob-hidden');
+  btn.addEventListener('click',function(){
+    var open=soc.classList.toggle('mob-hidden')===false;
+    btn.setAttribute('aria-expanded',String(open));
+  });
+})();
