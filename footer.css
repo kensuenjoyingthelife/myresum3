@@ -567,3 +567,27 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   .ft-social-toggle{display:flex!important}
   .ft-social.mob-hidden{display:none!important}
 }
+
+/* Hide 01/12 counter in Graphic Designs per screenshot */
+.gfx-counter{display:none!important}
+
+/* Play/Pause button inside each Practice video card */
+.pr-pp{
+  position:absolute;right:12px;bottom:12px;z-index:5;
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(14,15,18,.72);color:#ffffff;
+  border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  cursor:pointer;pointer-events:auto!important;
+  transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 180ms cubic-bezier(.23,1,.32,1);
+}
+.pr-pp:hover{background:rgba(14,15,18,.9)}
+.pr-pp:active{transform:scale(.95)}
+.pr-pp svg{width:16px;height:16px;fill:currentColor}
+
+/* Mobile: keep all section eyebrows & titles cleanly on ONE line */
+@media(max-width:760px){
+  .gfx-eyebrow,.pr-eyebrow,.skl-eyebrow,.ft-eyebrow{white-space:nowrap!important;font-size:clamp(10px,2.9vw,12px)!important}
+  .gfx-heading,.pr-heading,.skl-title,.ft-title{white-space:nowrap!important;font-size:clamp(18px,5.6vw,28px)!important}
+}

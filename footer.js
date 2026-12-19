@@ -323,3 +323,18 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
     btn.setAttribute('aria-expanded',String(open));
   });
 })();
+
+/* ---- Play/Pause button inside each Practice video ---- */
+(function(){
+  var stage=document.getElementById('prStage');if(!stage)return;
+  var ICO_PLAY='<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+  var ICO_PAUSE='<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  stage.querySelectorAll('.pr-card').forEach(function(card){
+    var v=card.querySelector('video');if(!v)return;
+    var b=document.createElement('button');b.type='button';b.className='pr-pp';b.setAttribute('aria-label','Pause video');
+    function sync(){var p=v.paused;b.innerHTML=p?ICO_PLAY:ICO_PAUSE;b.setAttribute('aria-label',p?'Play video':'Pause video')}
+    b.addEventListener('click',function(e){e.stopPropagation();if(v.paused)v.play().catch(function(){});else v.pause();sync()});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    card.appendChild(b);sync();
+  });
+})();
