@@ -15,9 +15,9 @@
     hero.classList.add('hero-ready');
   }
 
-  if (prefersReduced) {
-    greetingText.textContent = fullGreeting;
-    greetingSlot.dataset.docked = 'true';
+  if (!greetingText || !greetingSlot || prefersReduced) {
+    if (greetingText) greetingText.textContent = fullGreeting;
+    if (greetingSlot) greetingSlot.dataset.docked = 'true';
     revealHero();
   } else {
     let idx = 0;
