@@ -447,3 +447,14 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   .skl-page .tx-fill{width:var(--tw)!important}
   .tx-nav{display:none!important}
 }
+
+/* Desktop: title at top + spacious 2-column x 8-row skills filling full 100dvh */
+@media(min-width:761px){
+  .skl-section{justify-content:flex-start!important;padding-top:30px!important;padding-bottom:32px!important}
+  .skl-head{margin-bottom:22px!important}
+  .skl-grid{grid-template-columns:repeat(2,1fr)!important;gap:14px 22px!important;flex:1!important;align-content:stretch!important}
+  .skl-grid .tx-card{padding:18px 24px!important;gap:10px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+  .skl-grid .tx-top h3{font-size:18px!important}
+  .skl-grid .tx-top span{font-size:16px!important}
+  .skl-grid .tx-track{height:7px!important}
+}
