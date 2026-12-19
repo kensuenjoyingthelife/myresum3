@@ -143,10 +143,29 @@
     <section id="tabProfile" hidden>
       <div class="card" style="margin-bottom:14px;">
         <h2 id="profName" style="margin-bottom:4px;">Profile</h2>
-        <p class="muted" style="margin-bottom:14px;">Your live website portfolio &amp; downloadable PDF resume.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Open Website Portfolio</a>
-          <a class="btn" id="profPdf" href="Khent-Resume.pdf" download>Download PDF Resume</a>
+        <p class="muted" style="margin-bottom:12px;">Your live website portfolio &amp; PDF resume.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Open Portfolio</a>
+          <a class="btn" id="profPdf" href="Khent-Resume.pdf" download>Download PDF</a>
+          <button type="button" class="btn" id="profOpen">Open Resume</button>
+        </div>
+        <p class="ok" id="dlStatus" role="status" style="margin:0 0 10px;"></p>
+        <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;" id="profPreviewWrap" title="Tap to view full screen">
+          <img id="profImg" src="khent-resume.png" alt="Resume Preview" style="width:100%;height:auto;display:block;" />
+        </div>
+      </div>
+
+      <!-- Fullscreen Resume Viewer Modal -->
+      <div id="resModal" hidden style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);padding:16px;overflow:auto;display:grid;place-items:center;">
+        <div style="width:min(760px,100%);display:grid;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#fff;">Resume Preview</strong>
+            <div style="display:flex;gap:8px;">
+              <a class="btn btn-green" id="resModalPdf" href="Khent-Resume.pdf" target="_blank" rel="noopener">Open PDF File</a>
+              <button type="button" class="btn" id="resModalClose">Close</button>
+            </div>
+          </div>
+          <img id="resModalImg" src="khent-resume.png" alt="Full Resume" style="width:100%;height:auto;border-radius:6px;background:#fff;" />
         </div>
       </div>
 
@@ -183,8 +202,8 @@
   <script>
     (function () {
       const DEF = {
-        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', pdf: 'Khent-Resume.pdf' },
-        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', pdf: 'Myka-Resume.pdf' }
+        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', pdf: 'Khent-Resume.pdf', img: 'khent-resume.png' },
+        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', pdf: 'Myka-Resume.pdf', img: 'myka-resume.png' }
       };
       function getAccs() {
         try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('ojt_accounts') || '{}')); } catch { return DEF; }
@@ -301,15 +320,30 @@
 
       function renderProfile() {
         const acc = getAccs()[user];
+        const imgFile = acc.img || (user === 'myka' ? 'myka-resume.png' : 'khent-resume.png');
         document.getElementById('profName').textContent = acc.name;
         document.getElementById('profSite').href = acc.site;
         const pdf = document.getElementById('profPdf');
         pdf.href = acc.pdf;
         pdf.setAttribute('download', acc.pdf);
+        document.getElementById('profImg').src = imgFile;
+        document.getElementById('resModalImg').src = imgFile;
+        document.getElementById('resModalPdf').href = acc.pdf;
+        document.getElementById('dlStatus').textContent = '';
         document.getElementById('pName').value = acc.name;
         document.getElementById('pPass').value = '';
         document.getElementById('profMsg').textContent = '';
       }
+
+      document.getElementById('profPdf').addEventListener('click', () => {
+        const st = document.getElementById('dlStatus');
+        st.textContent = 'Resume PDF downloaded! Tap "Open Resume" to view.';
+      });
+      const resModal = document.getElementById('resModal');
+      document.getElementById('profOpen').addEventListener('click', () => { resModal.hidden = false; });
+      document.getElementById('profPreviewWrap').addEventListener('click', () => { resModal.hidden = false; });
+      document.getElementById('resModalClose').addEventListener('click', () => { resModal.hidden = true; });
+      resModal.addEventListener('click', (e) => { if (e.target === resModal) resModal.hidden = true; });
 
       document.getElementById('profForm').addEventListener('submit', (e) => {
         e.preventDefault();
