@@ -278,3 +278,33 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   nav.querySelector('#abNext').addEventListener('click',function(){show(i+1)});
   show(0);
 })();
+
+/* ---- Seekable progress bar for active Practice video ---- */
+(function(){
+  var stage=document.getElementById('prStage'),foot=document.querySelector('.pr-footer');
+  if(!stage||!foot)return;
+  var wrap=document.createElement('div');wrap.className='pr-seek-wrap';
+  wrap.innerHTML='<span class="pr-time" id="prCur">0:00</span><input type="range" class="pr-seek" id="prSeek" min="0" max="100" step="0.1" value="0" aria-label="Seek video" /><span class="pr-time" id="prDur">0:00</span>';
+  var ctrl=foot.querySelector('.pr-controls');
+  if(ctrl)foot.insertBefore(wrap,ctrl);else foot.appendChild(wrap);
+  var seek=wrap.querySelector('#prSeek'),curEl=wrap.querySelector('#prCur'),durEl=wrap.querySelector('#prDur'),dragging=false;
+  function fmt(s){if(!isFinite(s)||s<0)return '0:00';var m=Math.floor(s/60),sc=Math.floor(s%60);return m+':'+(sc<10?'0':'')+sc}
+  function activeVid(){var c=stage.querySelector('.pr-card.is-active video');return c||stage.querySelector('video')}
+  seek.addEventListener('pointerdown',function(){dragging=true});
+  addEventListener('pointerup',function(){dragging=false});
+  seek.addEventListener('input',function(){
+    var v=activeVid();if(!v||!v.duration)return;
+    v.currentTime=(parseFloat(seek.value)/100)*v.duration;
+    curEl.textContent=fmt(v.currentTime);
+  });
+  function sync(){
+    var v=activeVid();
+    if(v&&v.duration&&!dragging){
+      seek.value=((v.currentTime/v.duration)*100).toFixed(1);
+      curEl.textContent=fmt(v.currentTime);
+      durEl.textContent=fmt(v.duration);
+    }
+    requestAnimationFrame(sync);
+  }
+  requestAnimationFrame(sync);
+})();

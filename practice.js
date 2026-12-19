@@ -8,10 +8,10 @@
   if (!stage) return;
 
   const VIDEOS = [
-    { src: 'assets/practice/3.mp4#t=0.001', title: 'Street Skate · Product Showcase' },
-    { src: 'assets/practice/1.mp4#t=0.001', title: 'New York Boarding · Travel UI' },
     { src: 'assets/practice/2.mp4#t=0.001', title: 'Cloud Runner · Sneaker Showcase' },
-    { src: 'assets/practice/6.mp4#t=0.001', title: 'Wireless Earbuds · Audio Tech UI' }
+    { src: 'assets/practice/6.mp4#t=0.001', title: 'Wireless Earbuds · Audio Tech UI' },
+    { src: 'assets/practice/3.mp4#t=0.001', title: 'Street Skate · Product Showcase' },
+    { src: 'assets/practice/1.mp4#t=0.001', title: 'New York Boarding · Travel UI' }
   ];
 
   const N = VIDEOS.length;
