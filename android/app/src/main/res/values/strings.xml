@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">INTERNSHIP HUNTING</string>
+    <string name="title_activity_main">INTERNSHIP HUNTING</string>
+    <string name="package_name">com.myresum3.inbox</string>
+    <string name="custom_url_scheme">com.myresum3.inbox</string>
+</resources>

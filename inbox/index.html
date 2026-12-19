@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OJT Inbox — App</title>
+  <title>INTERNSHIP HUNTING</title>
   <style>
     :root {
       --bg: #0d1117; --surface: #161b22; --border: #30363d;
@@ -72,7 +72,7 @@
     .empty { text-align: center; color: var(--muted); padding: 36px 16px; border: 1px dashed var(--border); border-radius: 8px; }
     .bnav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       background: var(--surface); border-top: 1px solid var(--border);
     }
     .bnav button {
@@ -88,7 +88,7 @@
   <header>
     <div class="brand">
       <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
-      <span id="appTitle">OJT Inbox</span>
+      <span id="appTitle">INTERNSHIP HUNTING</span>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="themeBtn" aria-label="Toggle theme">
@@ -101,7 +101,7 @@
   <main class="wrap">
     <!-- LOGIN -->
     <section class="card login-card" id="loginView">
-      <h1>Sign in to OJT Inbox</h1>
+      <h1>INTERNSHIP HUNTING</h1>
       <p class="muted" style="margin-bottom:14px;">Manage internship inquiries, visitors, and your resume.</p>
       <form id="loginForm" novalidate>
         <label for="u">Username</label>
@@ -139,19 +139,46 @@
       <div class="list" id="visList"></div>
     </section>
 
-    <!-- TAB 3: PROFILE -->
+    <!-- TAB 3: TRACKER -->
+    <section id="tabTracker" hidden>
+      <div class="card" style="margin-bottom:14px;">
+        <h2 style="margin-bottom:4px;">OJT Application Tracker</h2>
+        <p class="muted" style="margin-bottom:10px;">Track companies you applied to and tap status to update.</p>
+        <form id="trkForm" style="display:flex;gap:8px;" novalidate>
+          <input id="trkCompany" type="text" placeholder="Company name (e.g. Accenture)" required />
+          <button type="submit" class="btn btn-green" style="white-space:nowrap;">+ Add</button>
+        </form>
+      </div>
+      <div class="list" id="trkList"></div>
+    </section>
+
+    <!-- TAB 4: PROFILE -->
     <section id="tabProfile" hidden>
       <div class="card" style="margin-bottom:14px;">
         <h2 id="profName" style="margin-bottom:4px;">Profile</h2>
         <p class="muted" style="margin-bottom:12px;">Your live website portfolio &amp; PDF resume.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Open Portfolio</a>
+          <button type="button" class="btn" id="profShareQr">Share QR</button>
           <a class="btn" id="profPdf" href="Khent-Resume.pdf" download>Download PDF</a>
           <button type="button" class="btn" id="profOpen">Open Resume</button>
         </div>
         <p class="ok" id="dlStatus" role="status" style="margin:0 0 10px;"></p>
         <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;" id="profPreviewWrap" title="Tap to view full screen">
           <img id="profImg" src="khent-resume.png" alt="Resume Preview" style="width:100%;height:auto;display:block;" />
+        </div>
+      </div>
+
+      <!-- Share Portfolio QR Modal -->
+      <div id="qrModal" hidden style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);padding:16px;display:grid;place-items:center;">
+        <div class="card" style="width:min(340px,100%);text-align:center;display:grid;gap:12px;">
+          <h2>Share Portfolio QR</h2>
+          <p class="muted" id="qrUrlText" style="word-break:break-all;"></p>
+          <div id="qrBox" style="width:200px;height:200px;margin:0 auto;padding:10px;background:#fff;border-radius:10px;display:grid;place-items:center;"></div>
+          <div style="display:flex;gap:8px;justify-content:center;">
+            <button type="button" class="btn btn-green" id="qrCopyBtn">Copy Link</button>
+            <button type="button" class="btn" id="qrCloseBtn">Close</button>
+          </div>
         </div>
       </div>
 
@@ -193,6 +220,10 @@
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       <span>Visitors</span>
     </button>
+    <button type="button" data-tab="Tracker">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span>Tracker</span>
+    </button>
     <button type="button" data-tab="Profile">
       <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>Profile</span>
@@ -214,7 +245,7 @@
       const loginView = document.getElementById('loginView');
       const bnav = document.getElementById('bnav');
       const logoutBtn = document.getElementById('logoutBtn');
-      const tabs = { Inbox: document.getElementById('tabInbox'), Visitors: document.getElementById('tabVisitors'), Profile: document.getElementById('tabProfile') };
+      const tabs = { Inbox: document.getElementById('tabInbox'), Visitors: document.getElementById('tabVisitors'), Tracker: document.getElementById('tabTracker'), Profile: document.getElementById('tabProfile') };
       let user = null, filter = 'mine';
 
       try { const t = localStorage.getItem('inbox_theme'); if (t) html.dataset.theme = t; } catch {}
@@ -254,6 +285,7 @@
         bnav.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
         if (name === 'Inbox') renderInbox();
         if (name === 'Visitors') renderVisitors();
+        if (name === 'Tracker') renderTracker();
         if (name === 'Profile') renderProfile();
       }
       bnav.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -272,8 +304,10 @@
             <div class="row" style="margin:0;"><strong style="font-size:15px;">${esc(m.company)}</strong><span class="badge">${esc(m.recipient)}</span></div>
             <div class="meta">${esc(m.email)} &middot; ${esc(new Date(m.created_at).toLocaleString())}</div>
             <div style="white-space:pre-wrap;">${esc(m.message)}</div>
-            <div style="display:flex;gap:8px;margin-top:4px;">
-              <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Inquiry — ' + m.company)}">Reply</a>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <a class="btn btn-green" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Opportunity — ' + m.company)}&body=${encodeURIComponent('Good day,\n\nThank you so much for reaching out regarding the internship opportunity at ' + m.company + '. I would be glad to attend an interview at your earliest convenience. Please let me know your preferred date and time.\n\nBest regards,')}">Accept Interview</a>
+              <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Schedule — ' + m.company)}&body=${encodeURIComponent('Good day,\n\nThank you for your message regarding ' + m.company + '. May I kindly ask for the schedule and any requirements I should prepare?\n\nBest regards,')}">Ask Schedule</a>
+              <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Thank You — ' + m.company)}&body=${encodeURIComponent('Good day,\n\nThank you very much for considering my application for an internship at ' + m.company + '. I look forward to hearing from you.\n\nBest regards,')}">Thank You</a>
               <button type="button" class="btn" data-del="${m.id}">Delete</button>
             </div>
           </article>`).join('');
@@ -345,6 +379,74 @@
       document.getElementById('resModalClose').addEventListener('click', () => { resModal.hidden = true; });
       resModal.addEventListener('click', (e) => { if (e.target === resModal) resModal.hidden = true; });
 
+      // Feature 1: 1-Tap Share Portfolio QR
+      const qrModal = document.getElementById('qrModal');
+      let qrLibLoaded = null;
+      function loadQrLib() {
+        return qrLibLoaded || (qrLibLoaded = new Promise((ok, fail) => {
+          if (window.qrcode) return ok();
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+          s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+        }));
+      }
+      document.getElementById('profShareQr').addEventListener('click', () => {
+        const url = getAccs()[user].site;
+        document.getElementById('qrUrlText').textContent = url;
+        const box = document.getElementById('qrBox');
+        box.innerHTML = '<small style="color:#444;">Loading...</small>';
+        qrModal.hidden = false;
+        loadQrLib().then(() => {
+          const q = qrcode(0, 'M'); q.addData(url); q.make();
+          box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        }).catch(() => { box.innerHTML = '<small style="color:#444;">Needs internet for QR</small>'; });
+      });
+      document.getElementById('qrCopyBtn').addEventListener('click', () => {
+        const url = getAccs()[user].site;
+        navigator.clipboard?.writeText(url);
+        document.getElementById('qrCopyBtn').textContent = 'Copied!';
+        setTimeout(() => { document.getElementById('qrCopyBtn').textContent = 'Copy Link'; }, 1500);
+      });
+      document.getElementById('qrCloseBtn').addEventListener('click', () => { qrModal.hidden = true; });
+      qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.hidden = true; });
+
+      // Feature 3: OJT Application Tracker
+      const STATES = ['Applied', 'Interview', 'Accepted'];
+      function trkKey() { return 'ojt_tracker_' + user; }
+      function renderTracker() {
+        const list = document.getElementById('trkList');
+        const items = JSON.parse(localStorage.getItem(trkKey()) || '[]');
+        if (!items.length) { list.innerHTML = '<div class="empty">No applications tracked yet. Add a company above!</div>'; return; }
+        list.innerHTML = items.map((t) => `<article class="msg">
+          <div class="row" style="margin:0;">
+            <strong>${esc(t.co)}</strong>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="btn ${t.st === 'Accepted' ? 'btn-green' : ''}" data-trk-next="${t.id}">${esc(t.st)}</button>
+              <button type="button" class="btn" data-trk-del="${t.id}">Delete</button>
+            </div>
+          </div>
+          <div class="meta">Added ${esc(t.dt)}</div>
+        </article>`).join('');
+      }
+      document.getElementById('trkForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('trkCompany'), co = inp.value.trim();
+        if (!co) return;
+        const items = JSON.parse(localStorage.getItem(trkKey()) || '[]');
+        items.unshift({ id: Date.now(), co, st: 'Applied', dt: new Date().toLocaleDateString() });
+        localStorage.setItem(trkKey(), JSON.stringify(items));
+        inp.value = ''; renderTracker();
+      });
+      document.getElementById('trkList').addEventListener('click', (e) => {
+        const nid = e.target.getAttribute('data-trk-next'), did = e.target.getAttribute('data-trk-del');
+        let items = JSON.parse(localStorage.getItem(trkKey()) || '[]');
+        if (nid) items = items.map((t) => String(t.id) === nid ? { ...t, st: STATES[(STATES.indexOf(t.st) + 1) % STATES.length] } : t);
+        else if (did) items = items.filter((t) => String(t.id) !== did);
+        else return;
+        localStorage.setItem(trkKey(), JSON.stringify(items));
+        renderTracker();
+      });
+
       document.getElementById('profForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const accs = getAccs();
@@ -361,7 +463,7 @@
         user = u;
         try { sessionStorage.setItem('inbox_user', u); } catch {}
         loginView.hidden = true; bnav.hidden = false; logoutBtn.hidden = false;
-        document.getElementById('appTitle').textContent = getAccs()[u].name.split(' ')[0] + ' · OJT App';
+        document.getElementById('appTitle').textContent = 'INTERNSHIP HUNTING';
         showTab('Inbox');
       }
 
