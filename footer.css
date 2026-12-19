@@ -254,3 +254,13 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .badge-anchor:nth-of-type(2) .inline-badge{color:#4ADE80!important}
 .badge-anchor:nth-of-type(3) .inline-badge{color:#FACC15!important}
 .greeting-text{transition:opacity 240ms cubic-bezier(.23,1,.32,1);font-size:clamp(.78rem,.72rem + .28vw,.95rem)}
+
+/* Universal screen-size & lightweight responsive fit */
+.hero-header{justify-content:flex-end!important}
+.live-status{max-width:100%!important;flex-wrap:wrap!important}
+.status-label{font-size:clamp(11px,2.8vw,14px)!important;line-height:1.35!important}
+@media(max-width:600px){
+  .hero-header{justify-content:center!important}
+  .hero-nav{flex-wrap:wrap!important;justify-content:center!important;gap:12px 16px!important}
+  .hero-nav .key-hint{display:none!important}
+}
