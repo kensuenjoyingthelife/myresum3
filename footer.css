@@ -308,3 +308,15 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 @media(max-width:600px){.skl-grid{grid-template-columns:1fr}}
 
 .skl-section{position:relative!important;z-index:5!important}
+
+/* Hide 01/04 counter + tighten Practice layout per guide */
+.pr-counter{display:none!important}
+.practice-section{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:12px!important}
+.pr-header{margin-bottom:0!important;padding-bottom:0!important}
+.pr-stage{margin:0!important}
+.pr-footer{margin-top:0!important;padding-top:4px!important}
+
+/* White text & white input borders on Internship Opportunities form */
+.ft-form-title,.ft-form label{color:#ffffff!important}
+.ft-form input,.ft-form textarea{border:1.5px solid #ffffff!important;color:#ffffff!important}
+.ft-form input:focus,.ft-form textarea:focus{border-color:#ffffff!important;box-shadow:0 0 0 3px rgba(255,255,255,.22)!important}

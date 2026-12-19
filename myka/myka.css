@@ -648,3 +648,8 @@ html,body{overflow-x:clip}
 .skl-info small{font-family:'Courier Prime',monospace;font-size:.86rem;color:var(--dim)}
 @media(max-width:960px){.skl-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.skl-grid{grid-template-columns:1fr}}
+
+/* White text & white input borders on Internship Opportunities form */
+.c-form h3,.c-form label{color:#ffffff!important}
+.c-form input,.c-form textarea{border:1.5px solid #ffffff!important;color:#ffffff!important}
+.c-form input:focus,.c-form textarea:focus{border-color:#ffffff!important;box-shadow:0 0 0 3px rgba(255,255,255,.22)!important}
