@@ -76,11 +76,46 @@
       background: var(--surface); border-top: 1px solid var(--border);
     }
     .bnav button {
+      position: relative;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 10px 6px; border: 0; background: transparent; color: var(--muted);
-      font: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
+      padding: 9px 4px 10px; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 10.5px; font-weight: 600; cursor: pointer;
+      transition: color 180ms var(--ease), transform 140ms var(--ease);
     }
+    .bnav button:active { transform: scale(0.95); }
     .bnav button.active { color: var(--accent); }
+    .bnav button.active::before {
+      content: ""; position: absolute; top: 0; left: 24%; right: 24%; height: 2.5px;
+      border-radius: 0 0 4px 4px; background: var(--accent);
+    }
+    .nav-badge {
+      position: absolute; top: 5px; right: calc(50% - 18px);
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: var(--danger); color: #fff; font-size: 10px; font-weight: 700;
+      display: grid; place-items: center; line-height: 1;
+    }
+    .chips { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .chip {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 160ms var(--ease);
+    }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .msg.applied { border-left: 3px solid #3fb950; }
+    .prof-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .prof-av {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top center;
+      border: 2px solid var(--border); flex: none;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 78px; z-index: 150;
+      padding: 9px 16px; border-radius: 999px; background: #1f2328; color: #fff;
+      border: 1px solid rgba(255,255,255,.18); font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,.45); pointer-events: none;
+      opacity: 0; transform: translateX(-50%) scale(0.96);
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
     /* Skeleton loader */
     .sk-card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 14px; display: grid; gap: 9px; }
     .sk-l { height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgba(139,148,158,.12) 25%, rgba(139,148,158,.28) 50%, rgba(139,148,158,.12) 75%); background-size: 200% 100%; animation: skM 1.1s linear infinite; }
@@ -170,12 +205,22 @@
           <div><h2>OJT Partner Companies</h2><p class="muted" id="coCount">Loading...</p></div>
         </div>
         <input id="coSearch" type="search" placeholder="Search company or representative..." />
+        <div class="chips" id="coChips">
+          <button type="button" class="chip active" data-cof="all">All</button>
+          <button type="button" class="chip" data-cof="open">Not Applied</button>
+          <button type="button" class="chip" data-cof="applied">Applied</button>
+        </div>
       </div>
       <div class="list" id="coList"></div>
     </section>
 
     <!-- TAB 4: TRACKER -->
     <section id="tabTracker" hidden>
+      <div class="stats">
+        <div class="stat"><b id="tApp">0</b><small>Applied</small></div>
+        <div class="stat"><b id="tInt" style="color:var(--warn);">0</b><small>Interview</small></div>
+        <div class="stat"><b id="tAcc" style="color:#3fb950;">0</b><small>Accepted</small></div>
+      </div>
       <div class="card" style="margin-bottom:14px;">
         <h2 style="margin-bottom:4px;">OJT Application Tracker</h2>
         <p class="muted" style="margin-bottom:10px;">Track companies you applied to and tap status to update.</p>
@@ -190,8 +235,13 @@
     <!-- TAB 4: PROFILE -->
     <section id="tabProfile" hidden>
       <div class="card" style="margin-bottom:14px;">
-        <h2 id="profName" style="margin-bottom:4px;">Profile</h2>
-        <p class="muted" style="margin-bottom:12px;">Your live website portfolio &amp; PDF resume.</p>
+        <div class="prof-head">
+          <img id="profAv" src="khent-avatar.jpg" alt="Profile Photo" class="prof-av" />
+          <div style="min-width:0;">
+            <h2 id="profName" style="margin-bottom:2px;">Profile</h2>
+            <p class="muted">BSIT · Colegio de Montalban</p>
+          </div>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Portfolio Web</a>
           <a class="btn" id="profResWeb" href="https://myresum3.surge.sh/resumes/khent-resume.html" target="_blank" rel="noopener">Resume Web</a>
@@ -302,10 +352,13 @@
     </div>
   </div>
 
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
   <nav class="bnav" id="bnav" hidden aria-label="App navigation">
     <button type="button" class="active" data-tab="Inbox">
       <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
       <span>Inbox</span>
+      <span class="nav-badge" id="inboxBadge" hidden>0</span>
     </button>
     <button type="button" data-tab="Visitors">
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
@@ -328,9 +381,16 @@
   <script>
     (function () {
       const DEF = {
-        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', resWeb: 'https://myresum3.surge.sh/resumes/khent-resume.html', pdf: 'Khent-Resume.pdf', img: 'khent-resume.png' },
-        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', resWeb: 'https://myresum3.surge.sh/resumes/myka-resume.html', pdf: 'Myka-Resume.pdf', img: 'myka-resume.png' }
+        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', resWeb: 'https://myresum3.surge.sh/resumes/khent-resume.html', pdf: 'Khent-Resume.pdf', img: 'khent-resume.png', av: 'khent-avatar.jpg' },
+        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', resWeb: 'https://myresum3.surge.sh/resumes/myka-resume.html', pdf: 'Myka-Resume.pdf', img: 'myka-resume.png', av: 'myka-avatar.jpg' }
       };
+      let toastTm = 0;
+      function toast(msg) {
+        const t = document.getElementById('appToast');
+        if (!t) return;
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(toastTm); toastTm = setTimeout(() => t.classList.remove('show'), 1800);
+      }
       function getAccs() {
         try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('ojt_accounts') || '{}')); } catch { return DEF; }
       }
@@ -396,6 +456,9 @@
           if (all.length && lastSeenId && all[0].id > lastSeenId) notifyNew(all[0]);
           if (all.length) lastSeenId = Math.max(lastSeenId, all[0].id);
           const items = filter === 'all' ? all : all.filter((m) => m.recipient === user);
+          const unread = all.filter((m) => m.recipient === user && !m.is_read).length;
+          const badge = document.getElementById('inboxBadge');
+          if (badge) { badge.hidden = unread === 0; badge.textContent = unread > 99 ? '99+' : unread; }
           document.getElementById('inboxCount').textContent = `${items.length} ${items.length === 1 ? 'inquiry' : 'inquiries'}`;
           if (!items.length) { list.innerHTML = '<div class="empty">No internship inquiries yet.</div>'; return; }
           list.innerHTML = items.map((m) => `<article class="msg ${m.is_read ? '' : 'unread'}">
@@ -464,6 +527,7 @@
         const imgFile = acc.img || (user === 'myka' ? 'myka-resume.png' : 'khent-resume.png');
         const resWeb = acc.resWeb || (user === 'myka' ? 'https://myresum3.surge.sh/resumes/myka-resume.html' : 'https://myresum3.surge.sh/resumes/khent-resume.html');
         document.getElementById('profName').textContent = acc.name;
+        document.getElementById('profAv').src = acc.av || (user === 'myka' ? 'myka-avatar.jpg' : 'khent-avatar.jpg');
         document.getElementById('profSite').href = acc.site;
         document.getElementById('profResWeb').href = resWeb;
         document.getElementById('profImg').src = imgFile;
@@ -486,15 +550,22 @@
       }
       document.getElementById('pCoverSave').addEventListener('click', () => {
         localStorage.setItem(coverKey(), document.getElementById('pCover').value);
-        document.getElementById('pCoverStatus').textContent = 'Message saved!';
+        toast('Application message saved');
       });
       document.getElementById('pCoverCopy').addEventListener('click', () => {
         navigator.clipboard?.writeText(document.getElementById('pCover').value);
-        document.getElementById('pCoverStatus').textContent = 'Copied to clipboard!';
+        toast('Message copied!');
       });
 
       // Companies tab (67 ICS for OJT partners from companies.csv)
-      let allCompanies = null;
+      let allCompanies = null, coFilter = 'all';
+      document.getElementById('coChips').addEventListener('click', (e) => {
+        const f = e.target.getAttribute('data-cof');
+        if (!f) return;
+        coFilter = f;
+        document.querySelectorAll('#coChips .chip').forEach((c) => c.classList.toggle('active', c.dataset.cof === f));
+        renderCompanies();
+      });
       function parseCsv(text) {
         const rows = []; let row = [], val = '', q = false;
         for (let i = 0; i < text.length; i++) {
@@ -519,12 +590,17 @@
         }
         const q = (document.getElementById('coSearch').value || '').toLowerCase();
         const tracked = new Set(JSON.parse(localStorage.getItem(trkKey()) || '[]').map((t) => t.co.toLowerCase()));
-        const filtered = allCompanies.filter((c) => !q || c.name.toLowerCase().includes(q) || c.rep.toLowerCase().includes(q));
+        const filtered = allCompanies.filter((c) => {
+          const isTrk = tracked.has(c.name.toLowerCase());
+          if (coFilter === 'applied' && !isTrk) return false;
+          if (coFilter === 'open' && isTrk) return false;
+          return !q || c.name.toLowerCase().includes(q) || c.rep.toLowerCase().includes(q);
+        });
         document.getElementById('coCount').textContent = `${filtered.length} of ${allCompanies.length} partner companies`;
         if (!filtered.length) { list.innerHTML = '<div class="empty">No matching companies found.</div>'; return; }
         list.innerHTML = filtered.map((c, idx) => {
           const isTrk = tracked.has(c.name.toLowerCase());
-          return `<article class="msg">
+          return `<article class="msg ${isTrk ? 'applied' : ''}">
             <div class="row" style="margin:0;"><strong>${esc(c.no)}. ${esc(c.name)}</strong>${isTrk ? '<span class="badge" style="color:#3fb950;border-color:#3fb950;">Applied</span>' : ''}</div>
             <div class="meta">${esc(c.rep)}${c.moa ? ' · MOA: ' + esc(c.moa) : ''}${c.contact ? ' · ' + esc(c.contact) : ''}</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
@@ -558,11 +634,10 @@
         } else if (ci !== null) {
           const c = items[+ci]; if (!c) return;
           navigator.clipboard?.writeText(buildMsg(c));
-          e.target.textContent = 'Copied!';
-          setTimeout(() => { e.target.textContent = 'Copy Message'; }, 1400);
+          toast('Message copied for ' + c.name);
         } else if (ti !== null) {
           const c = items[+ti]; if (!c) return;
-          addTrack(c); renderCompanies();
+          addTrack(c); renderCompanies(); toast('Added to OJT Tracker');
         }
       });
 
@@ -700,6 +775,9 @@
       function renderTracker() {
         const list = document.getElementById('trkList');
         const items = JSON.parse(localStorage.getItem(trkKey()) || '[]');
+        document.getElementById('tApp').textContent = items.filter((t) => t.st === 'Applied').length;
+        document.getElementById('tInt').textContent = items.filter((t) => t.st === 'Interview').length;
+        document.getElementById('tAcc').textContent = items.filter((t) => t.st === 'Accepted').length;
         if (!items.length) { list.innerHTML = '<div class="empty">No applications tracked yet. Add a company above!</div>'; return; }
         list.innerHTML = items.map((t) => `<article class="msg">
           <div class="row" style="margin:0;">
