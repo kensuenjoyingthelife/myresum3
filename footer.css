@@ -306,3 +306,5 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .skl-info small{font-size:12px;color:#a8abb5}
 @media(max-width:960px){.skl-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.skl-grid{grid-template-columns:1fr}}
+
+.skl-section{position:relative!important;z-index:5!important}
