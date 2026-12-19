@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="gfx.css" />
   <link rel="stylesheet" href="practice.css" />
   <link rel="stylesheet" href="footer.css" />
+  <link rel="stylesheet" href="orb.css" />
 </head>
 <body>
   <main class="galaxy-hero" id="me">
@@ -115,10 +116,8 @@
                 </span>
               </span>
             </span>
-            opportunity to apply my knowledge, develop my technical skills, and gain real-world industry experience.
+            opportunity. A humble, respectful, and adaptable individual with a strong willingness to learn and grow. Open to opportunities beyond my academic background, I can quickly grasp new concepts, embrace different responsibilities, and work well with others. Eager to contribute, gain valuable experience, and continuously improve both personally and professionally.
           </p>
-
-          <p class="bio-second">A humble, respectful, and adaptable individual with a strong willingness to learn and grow. Open to opportunities beyond my academic background in Information Technology, I can quickly understand new concepts, embrace different responsibilities, and work well with others. Eager to contribute, gain experience, and continuously improve both personally and professionally.</p>
         </div>
 
         <!-- CTA Row -->
@@ -595,14 +594,26 @@
         </ul>
       </div>
       <form class="ft-form" id="ftForm" novalidate>
-        <h3 class="ft-form-title">Send me a message</h3>
-        <label for="ftEmail">Your email</label>
-        <input id="ftEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
-        <label for="ftMsg">Description</label>
-        <textarea id="ftMsg" name="message" rows="5" placeholder="Tell me about your project or idea..." required></textarea>
+        <div class="orb-head">
+          <div class="live-orb" data-orb aria-hidden="true">
+            <span class="orb-core"></span>
+            <span class="orb-ring"></span>
+            <span class="orb-glint"></span>
+          </div>
+          <div>
+            <h3 class="ft-form-title">Internship Inquiry</h3>
+            <p class="ft-form-sub">Interested in offering me an internship opportunity? Please fill out the form below. Thank you so much for the opportunity.</p>
+          </div>
+        </div>
+        <label for="ftCompany">COMPANY NAME</label>
+        <input id="ftCompany" name="company" type="text" autocomplete="organization" placeholder="Enter your company name." required />
+        <label for="ftEmail">YOUR EMAIL</label>
+        <input id="ftEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email address for my response." required />
+        <label for="ftMsg">MESSAGE</label>
+        <textarea id="ftMsg" name="message" rows="4" placeholder="Share the internship details, requirements, or other relevant information." required></textarea>
         <p class="ft-err" id="ftErr" role="alert"></p>
-        <button type="submit" class="ft-send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send message</button>
-        <small class="ft-note">Your message will be delivered directly to my inbox.</small>
+        <button type="submit" class="ft-send"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Send Inquiry</button>
+        <small class="ft-note"><em>I look forward to hearing from you. Thank you so much for the opportunity.</em></small>
       </form>
       </div>
       <p class="ft-copy">&copy; 2026 Khent Andrei Tenchavez</p>
@@ -634,7 +645,6 @@
               <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0012 2z"/></svg>
               <span id="flLabel">Lights on</span>
             </button>
-            <button type="button" class="mn-item" id="sfxToggle" aria-pressed="false"></button>
           </div>
         </div>
 
@@ -656,6 +666,6 @@
   <script src="practice.js"></script>
   <script src="footer.js"></script>
   <script src="frame.js"></script>
-  <script src="sfx.js"></script>
+  <script src="orb.js"></script>
 </body>
 </html>

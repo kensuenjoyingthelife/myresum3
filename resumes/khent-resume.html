@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Khent Andrei G. Tenchavez — Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #18181b;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 15mm 16mm;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Header matching reference */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 22pt;
+      padding-bottom: 16pt;
+      border-bottom: 1.2pt solid #27272a;
+    }
+    .photo-box {
+      width: 2in;
+      height: 2in;
+      flex: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .head-info { flex: 1; min-width: 0; }
+    .name {
+      font-size: 21.5pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #09090b;
+      line-height: 1.12;
+      margin-bottom: 4pt;
+    }
+    .subtitle {
+      font-size: 10.5pt;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 12pt;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5.5pt 14pt;
+    }
+    .c-row {
+      display: flex;
+      align-items: center;
+      gap: 6.5pt;
+      font-size: 8.4pt;
+      color: #27272a;
+    }
+    .c-ico {
+      width: 15pt;
+      height: 15pt;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: #18181b;
+      color: #ffffff;
+      border-radius: 2.5pt;
+    }
+    .c-ico svg {
+      width: 9pt;
+      height: 9pt;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    /* Two-column body */
+    .body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 64mm 1fr;
+      padding-top: 16pt;
+    }
+    .left {
+      padding-right: 16pt;
+      border-right: 1pt solid #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 16pt;
+    }
+    .right {
+      padding-left: 18pt;
+      display: flex;
+      flex-direction: column;
+      gap: 16pt;
+    }
+    .sec-title {
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #09090b;
+      margin-bottom: 7pt;
+    }
+    .edu-degree { font-size: 9.2pt; font-weight: 700; color: #09090b; line-height: 1.3; }
+    .edu-school { font-size: 8.7pt; color: #3f3f46; margin-top: 2pt; }
+    .edu-year { font-size: 8.3pt; color: #52525b; margin-top: 2pt; }
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3.8pt;
+    }
+    ul.bullets li {
+      font-size: 8.6pt;
+      color: #27272a;
+      padding-left: 9pt;
+      position: relative;
+      line-height: 1.38;
+    }
+    ul.bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4.8pt;
+      width: 3pt;
+      height: 3pt;
+      border-radius: 50%;
+      background: #18181b;
+    }
+    .profile-text {
+      font-size: 9pt;
+      color: #27272a;
+      text-align: justify;
+      line-height: 1.52;
+    }
+    .entry { margin-bottom: 10pt; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }
+    .entry-org { font-size: 9.6pt; font-weight: 700; color: #09090b; }
+    .entry-date { font-size: 8.2pt; font-weight: 600; color: #52525b; white-space: nowrap; }
+    .entry-role { font-size: 8.6pt; font-weight: 600; color: #3f3f46; margin-bottom: 3pt; }
+    .ref-note { font-size: 8.6pt; color: #3f3f46; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="photo-box">
+        <img src="khent-2x2.png" alt="Khent Andrei G. Tenchavez" />
+      </div>
+      <div class="head-info">
+        <h1 class="name">Khent Andrei G. Tenchavez</h1>
+        <p class="subtitle">Information Technology &middot; Web &amp; UI Developer</p>
+        <div class="contact-grid">
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></span>
+            <span>0994 035 2091</span>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
+            <span>khentandreitenchavezwork@gmail.com</span>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+            <span>myresum3.surge.sh</span>
+          </div>
+          <div class="c-row">
+            <span class="c-ico"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span>San Isidro, Rodriguez, Rizal</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="body">
+      <aside class="left">
+        <section>
+          <h2 class="sec-title">Education</h2>
+          <p class="edu-degree">Bachelor of Science in Information Technology</p>
+          <p class="edu-school">Colegio de Montalban<br />Institute of Computing Studies</p>
+          <p class="edu-year">Fourth-Year College &middot; Present</p>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Technical Skills</h2>
+          <ul class="bullets">
+            <li>HTML5, CSS3 &amp; JavaScript</li>
+            <li>TypeScript, React &amp; Next.js</li>
+            <li>Tailwind CSS &amp; UI Design</li>
+            <li>Node.js &amp; Supabase</li>
+            <li>SQL Database &amp; APIs</li>
+            <li>Three.js / WebGL Basics</li>
+            <li>Graphic Design &amp; Layout</li>
+            <li>Basic Troubleshooting</li>
+            <li>AI Tools &amp; Prompt Engineering</li>
+            <li>Netlify &amp; Surge Deployment</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Core Strengths</h2>
+          <ul class="bullets">
+            <li>Adaptability &amp; Flexibility</li>
+            <li>Communication Skills</li>
+            <li>Teamwork &amp; Collaboration</li>
+            <li>Time Management</li>
+            <li>Problem-Solving</li>
+            <li>Critical Thinking</li>
+            <li>Attention to Detail</li>
+            <li>Fast Learner</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Language</h2>
+          <ul class="bullets">
+            <li>English</li>
+            <li>Filipino / Tagalog</li>
+          </ul>
+        </section>
+      </aside>
+
+      <div class="right">
+        <section>
+          <h2 class="sec-title">Profile</h2>
+          <p class="profile-text">
+            A humble, respectful, and adaptable fourth-year Bachelor of Science in Information Technology student with a strong willingness to learn and grow. Open to diverse roles and responsibilities, able to quickly grasp new concepts, collaborate effectively with teams, and deliver organized, user-focused work. Eager to contribute positively to an organization while continuously developing professionally.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Projects &amp; Experience</h2>
+
+          <div class="entry">
+            <div class="entry-top">
+              <span class="entry-org">Personal Web Portfolio</span>
+              <span class="entry-date">2026</span>
+            </div>
+            <p class="entry-role">Front-End Developer &amp; UI Designer</p>
+            <ul class="bullets">
+              <li>Designed, built, and deployed a responsive multi-page portfolio at myresum3.surge.sh using HTML5, CSS3, JavaScript, and Three.js.</li>
+              <li>Implemented accessible navigation, QR code contact dialogs, animated skill metrics, and direct email form integration.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <span class="entry-org">Web Application &amp; UI Projects</span>
+              <span class="entry-date">2023 &ndash; 2026</span>
+            </div>
+            <p class="entry-role">Academic &amp; Freelance Developer</p>
+            <ul class="bullets">
+              <li>Developed responsive web interfaces and prototypes including AICS, BrightSmile, Travel UI, Burgeon, and AI Office concepts.</li>
+              <li>Applied clean layout hierarchy, front-end interactivity, and Supabase-backed data workflows.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <span class="entry-org">Graphic Design &amp; Visual Media</span>
+              <span class="entry-date">2018 &ndash; 2026</span>
+            </div>
+            <p class="entry-role">Independent Graphic Designer</p>
+            <ul class="bullets">
+              <li>Produced digital posters, visual assets, and branding layouts focused on clarity, typography, and balanced composition.</li>
+              <li>Used AI-assisted research and documentation tools to speed up ideation and project turnaround.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title">References</h2>
+          <p class="ref-note">Available upon request.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

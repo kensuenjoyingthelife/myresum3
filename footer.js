@@ -1,4 +1,4 @@
-(function(){
+﻿(function(){
   var b=document.body,t=document.getElementById('flToggle'),l=document.getElementById('flLabel'),d=document.getElementById('flDark'),tc=document.getElementById('flTorch');
   if(!t)return;
   var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0;
@@ -75,16 +75,15 @@
   var TO='khentandreitenchavezwork@gmail.com',err=document.getElementById('ftErr');
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var em=f.email.value.trim(),msg=f.message.value.trim();
+    var co=(f.company?f.company.value.trim():''),em=f.email.value.trim(),msg=f.message.value.trim();if(!co){err.textContent='Please enter your company name.';f.company.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Please enter a valid email.';f.email.focus();return}
     if(!msg){err.textContent='Please write a message.';f.message.focus();return}
     err.textContent='';
-    var su='Portfolio inquiry from '+em,body='From: '+em+'\n\n'+msg;
+    var su='Internship Inquiry from '+co,body='Company: '+co+'\nFrom: '+em+'\n\n'+msg;
     var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
     var btn=f.querySelector('.ft-send'),lab=btn.lastChild;btn.disabled=true;var prev=lab.textContent;lab.textContent='Sending...';
     function fallback(){var w=window.open(url,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href='mailto:'+TO+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body)}
-    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({name:em,email:em,message:msg,_subject:su,_replyto:em,_captcha:'false',_template:'table'})})
+    try{var iq=JSON.parse(localStorage.getItem('ojt_inquiries')||'[]');iq.unshift({id:Date.now(),to:'khent',company:co,email:em,message:msg,at:new Date().toISOString(),read:false});localStorage.setItem('ojt_inquiries',JSON.stringify(iq))}catch(x){}if(window.Notification&&Notification.permission==='granted'){new Notification('New Internship Inquiry',{body:co+' ('+em+')'})}fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({company:co,name:co,email:em,message:msg,_subject:su,_replyto:em,_captcha:'false',_template:'table'})})
     .then(function(r){return r.json()}).then(function(d){
       if(d.success==='true'||d.success===true){f.reset();err.style.color='#86efac';err.textContent='Sent! Thank you, I will reply soon.'}
       else{console.warn('FormSubmit:',d.message);throw 0}
@@ -250,3 +249,4 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){anim(e.target);io.unobserve(e.target)}})},{threshold:0.15});
   g.querySelectorAll('.skl-card').forEach(function(c){io.observe(c)});
 })();
+

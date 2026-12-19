@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="myka.css" />
+  <link rel="stylesheet" href="../orb.css" />
 </head>
 <body>
   <!-- Cursor-following Crimson Noir ambient background -->
@@ -236,18 +237,29 @@
         </ul>
 
         <form class="c-form" id="mykaForm" novalidate>
-          <h3>Send a Message</h3>
-          <label for="mName">Your Name</label>
-          <input id="mName" name="name" type="text" autocomplete="name" placeholder="Juan Dela Cruz" required />
-          <label for="mEmail">Your Email</label>
-          <input id="mEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
-          <label for="mMsg">Message</label>
-          <textarea id="mMsg" name="message" rows="4" placeholder="Write your message or OJT inquiry..." required></textarea>
+          <div class="orb-head">
+            <div class="live-orb crimson" data-orb aria-hidden="true">
+              <span class="orb-core"></span>
+              <span class="orb-ring"></span>
+              <span class="orb-glint"></span>
+            </div>
+            <div>
+              <h3>Internship Inquiry</h3>
+              <p class="m-form-sub">Interested in offering me an internship opportunity? Please fill out the form below. Thank you so much for the opportunity.</p>
+            </div>
+          </div>
+          <label for="mCompany">COMPANY NAME</label>
+          <input id="mCompany" name="company" type="text" autocomplete="organization" placeholder="Enter your company name." required />
+          <label for="mEmail">YOUR EMAIL</label>
+          <input id="mEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email address for my response." required />
+          <label for="mMsg">MESSAGE</label>
+          <textarea id="mMsg" name="message" rows="4" placeholder="Share the internship details, requirements, or other relevant information." required></textarea>
           <p class="form-status" id="mStatus" role="alert"></p>
           <button type="submit" class="btn btn-primary btn-full">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
-            <span>Send Message</span>
+            <span>Send Inquiry</span>
           </button>
+          <small class="m-form-sub"><em>I look forward to hearing from you. Thank you so much for the opportunity.</em></small>
         </form>
       </div>
     </section>
@@ -299,5 +311,6 @@
   </div>
 
   <script src="myka.js"></script>
+  <script src="../orb.js"></script>
 </body>
 </html>

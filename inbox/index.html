@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OJT Inbox — GitHub Theme</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --green: #238636;
+      --green-hover: #2ea043;
+      --danger: #f85149;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    html[data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --border: #94a3b8;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #0969da;
+      --green: #1f883d;
+      --green-hover: #1a7f37;
+      --danger: #cf222e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease);
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .brand svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font: inherit; font-weight: 500; font-size: 13px;
+      cursor: pointer;
+      transition: transform 140ms var(--ease), background-color 180ms var(--ease);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { background: rgba(139, 148, 158, 0.14); }
+    .btn-green { background: var(--green); border-color: transparent; color: #fff; }
+    .btn-green:hover { background: var(--green-hover); }
+    .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .wrap { width: min(760px, 100%); margin: 0 auto; padding: 24px 16px 48px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .login-card { max-width: 380px; margin: 40px auto 0; }
+    .login-card h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+    .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 6px; }
+    input {
+      width: 100%; padding: 8px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font: inherit; font-size: 14px;
+    }
+    input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 129, 247, 0.2); }
+    .err { color: var(--danger); font-size: 13px; min-height: 18px; margin: 8px 0 4px; }
+
+    .inbox-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .tabs { display: flex; gap: 6px; }
+    .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .list { display: grid; gap: 10px; }
+    .msg {
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); padding: 14px 16px;
+      display: grid; gap: 6px;
+    }
+    .msg.unread { border-left: 3px solid var(--accent); }
+    .msg-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
+    .msg-co { font-weight: 600; font-size: 15px; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted); text-transform: uppercase;
+    }
+    .msg-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); }
+    .msg-body { white-space: pre-wrap; font-size: 14px; color: var(--text); margin-top: 2px; }
+    .msg-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 16px; border: 1px dashed var(--border); border-radius: 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+      <span>OJT Inbox</span>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="notifyBtn" title="Enable Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span id="notifyLbl">Alerts</span>
+      </button>
+      <button type="button" class="btn" id="themeBtn" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button type="button" class="btn" id="logoutBtn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card login-card" id="loginView">
+      <h1>Sign in to OJT Inbox</h1>
+      <p>View incoming internship inquiries for Khent &amp; Myka.</p>
+      <form id="loginForm" novalidate>
+        <label for="u">Username</label>
+        <input id="u" name="username" type="text" autocomplete="username" placeholder="khent or myka" required />
+        <label for="p">Password</label>
+        <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        <p class="err" id="loginErr" role="alert"></p>
+        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;padding:9px;">Sign in</button>
+      </form>
+    </section>
+
+    <section id="inboxView" hidden>
+      <div class="inbox-head">
+        <div>
+          <h2 id="welcomeTitle" style="font-size:18px;font-weight:600;">Inbox</h2>
+          <p class="msg-meta" id="inboxCount">0 inquiries</p>
+        </div>
+        <div class="tabs">
+          <button type="button" class="btn tab active" data-filter="mine">Mine</button>
+          <button type="button" class="btn tab" data-filter="all">All</button>
+        </div>
+      </div>
+      <div class="list" id="msgList"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const USERS = { khent: '!123Qw', myka: '!123Qw' };
+      const html = document.documentElement;
+      const loginView = document.getElementById('loginView');
+      const inboxView = document.getElementById('inboxView');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const msgList = document.getElementById('msgList');
+      const inboxCount = document.getElementById('inboxCount');
+      const welcomeTitle = document.getElementById('welcomeTitle');
+      const notifyLbl = document.getElementById('notifyLbl');
+      let currentUser = null, filter = 'mine';
+
+      try {
+        const t = localStorage.getItem('inbox_theme');
+        if (t) html.dataset.theme = t;
+      } catch {}
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+        html.dataset.theme = next;
+        try { localStorage.setItem('inbox_theme', next); } catch {}
+      });
+
+      function updateNotifyLabel() {
+        if (!('Notification' in window)) { notifyLbl.textContent = 'No Alerts'; return; }
+        notifyLbl.textContent = Notification.permission === 'granted' ? 'Alerts On' : 'Alerts';
+      }
+      updateNotifyLabel();
+
+      document.getElementById('notifyBtn').addEventListener('click', () => {
+        if (!('Notification' in window)) return;
+        Notification.requestPermission().then(updateNotifyLabel);
+      });
+
+      function loadInquiries() {
+        try { return JSON.parse(localStorage.getItem('ojt_inquiries') || '[]'); } catch { return []; }
+      }
+      function saveInquiries(arr) {
+        try { localStorage.setItem('ojt_inquiries', JSON.stringify(arr)); } catch {}
+      }
+
+      function render() {
+        if (!currentUser) return;
+        const all = loadInquiries();
+        const items = filter === 'all' ? all : all.filter((m) => m.to === currentUser);
+        inboxCount.textContent = `${items.length} ${items.length === 1 ? 'inquiry' : 'inquiries'}`;
+        if (!items.length) {
+          msgList.innerHTML = '<div class="empty">No internship inquiries yet. New submissions from your portfolio will appear here.</div>';
+          return;
+        }
+        msgList.innerHTML = items.map((m) => {
+          const dt = new Date(m.at).toLocaleString();
+          return `<article class="msg ${m.read ? '' : 'unread'}" data-id="${m.id}">
+            <div class="msg-top">
+              <span class="msg-co">${esc(m.company)}</span>
+              <span class="badge">${esc(m.to)}</span>
+            </div>
+            <div class="msg-meta">${esc(m.email)} &middot; ${esc(dt)}</div>
+            <div class="msg-body">${esc(m.message)}</div>
+            <div class="msg-actions">
+              <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Inquiry — ' + m.company)}">Reply</a>
+              <button type="button" class="btn" data-read="${m.id}">${m.read ? 'Mark unread' : 'Mark read'}</button>
+              <button type="button" class="btn" data-del="${m.id}">Delete</button>
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      msgList.addEventListener('click', (e) => {
+        const readId = e.target.getAttribute('data-read');
+        const delId = e.target.getAttribute('data-del');
+        if (readId) {
+          const arr = loadInquiries().map((m) => String(m.id) === readId ? { ...m, read: !m.read } : m);
+          saveInquiries(arr); render();
+        } else if (delId) {
+          const arr = loadInquiries().filter((m) => String(m.id) !== delId);
+          saveInquiries(arr); render();
+        }
+      });
+
+      document.querySelectorAll('.tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      function showInbox(user) {
+        currentUser = user;
+        try { sessionStorage.setItem('inbox_user', user); } catch {}
+        welcomeTitle.textContent = `${user.charAt(0).toUpperCase() + user.slice(1)}'s Inbox`;
+        loginView.hidden = true;
+        inboxView.hidden = false;
+        logoutBtn.hidden = false;
+        render();
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('u').value.trim().toLowerCase();
+        const p = document.getElementById('p').value;
+        const err = document.getElementById('loginErr');
+        if (!USERS[u] || USERS[u] !== p) { err.textContent = 'Invalid username or password.'; return; }
+        err.textContent = '';
+        showInbox(u);
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        currentUser = null;
+        try { sessionStorage.removeItem('inbox_user'); } catch {}
+        inboxView.hidden = true;
+        loginView.hidden = false;
+        logoutBtn.hidden = true;
+      });
+
+      try {
+        const saved = sessionStorage.getItem('inbox_user');
+        if (saved && USERS[saved]) showInbox(saved);
+      } catch {}
+
+      addEventListener('storage', (e) => {
+        if (e.key === 'ojt_inquiries' && currentUser) render();
+      });
+    })();
+  </script>
+</body>
+</html>

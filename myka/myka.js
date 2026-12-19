@@ -93,12 +93,21 @@
   if (form && status) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = form.name.value.trim();
+      const company = (form.company ? form.company.value.trim() : '');
       const email = form.email.value.trim();
       const message = form.message.value.trim();
-      if (!name) { status.textContent = 'Please enter your name.'; form.name.focus(); return; }
+      if (!company) { status.textContent = 'Please enter your company name.'; form.company.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please enter a valid email.'; form.email.focus(); return; }
       if (!message) { status.textContent = 'Please write a message.'; form.message.focus(); return; }
+
+      try {
+        const iq = JSON.parse(localStorage.getItem('ojt_inquiries') || '[]');
+        iq.unshift({ id: Date.now(), to: 'myka', company, email, message, at: new Date().toISOString(), read: false });
+        localStorage.setItem('ojt_inquiries', JSON.stringify(iq));
+      } catch {}
+      if (window.Notification && Notification.permission === 'granted') {
+        new Notification('New Internship Inquiry (Myka)', { body: `${company} (${email})` });
+      }
 
       const btn = form.querySelector('button[type="submit"]');
       const label = btn.querySelector('span');
@@ -107,14 +116,14 @@
       label.textContent = 'Sending...';
       status.textContent = '';
 
-      const su = `Portfolio inquiry from ${name}`;
-      const body = `From: ${name} (${email})\n\n${message}`;
+      const su = `Internship Inquiry from ${company}`;
+      const body = `Company: ${company}\nFrom: ${email}\n\n${message}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TO)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
 
       fetch(`https://formsubmit.co/ajax/${TO}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message, _subject: su, _replyto: email, _captcha: 'false', _template: 'table' })
+        body: JSON.stringify({ company, name: company, email, message, _subject: su, _replyto: email, _captcha: 'false', _template: 'table' })
       })
         .then((r) => r.json())
         .then((d) => {
