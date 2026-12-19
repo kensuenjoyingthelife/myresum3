@@ -490,3 +490,23 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   100%{background-position:0% 50%}
 }
 @media(prefers-reduced-motion:reduce){.tx-fill{animation:none!important}}
+
+/* Chasing RGB beam border around Skills cards (same mechanic as OJT status pill) */
+.skl-grid .tx-card{
+  border:1.5px solid transparent!important;
+  background:
+    linear-gradient(rgba(16,17,22,.96),rgba(16,17,22,.96)) padding-box,
+    conic-gradient(from var(--snake-angle),
+      rgba(255,255,255,.08) 0deg,
+      rgba(255,255,255,.08) 210deg,
+      #dc2626 255deg,
+      #ffffff 295deg,
+      #facc15 328deg,
+      #8b5cf6 356deg,
+      rgba(255,255,255,.08) 360deg) border-box!important;
+  animation:snakeSpin 3.6s linear infinite!important;
+}
+.skl-grid .tx-card:nth-child(4n+2){animation-delay:-0.9s!important}
+.skl-grid .tx-card:nth-child(4n+3){animation-delay:-1.8s!important}
+.skl-grid .tx-card:nth-child(4n+4){animation-delay:-2.7s!important}
+@media(prefers-reduced-motion:reduce){.skl-grid .tx-card{animation:none!important}}
