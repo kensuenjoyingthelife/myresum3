@@ -214,3 +214,39 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
     },{threshold:0.05}).observe(pr);
   }
 })();
+
+/* ---- Khent Circular Progress Skills ---- */
+(function(){
+  var g=document.getElementById('khentSkillsGrid');if(!g)return;
+  var items=[
+    ['Adaptability and Flexibility',96,'Personal','#4ade80'],
+    ['Willingness to Learn',96,'Personal','#38bdf8'],
+    ['Time Management',90,'Professional','#facc15'],
+    ['Communication Skills',92,'Personal','#f472b6'],
+    ['Teamwork and Collaboration',96,'Personal','#a78bfa'],
+    ['Problem-Solving',88,'Professional','#fb923c'],
+    ['Critical Thinking',86,'Professional','#34d399'],
+    ['Attention to Detail',90,'Professional','#60a5fa'],
+    ['Initiative and Self-Motivation',96,'Personal','#4ade80'],
+    ['Fast Learner',94,'Personal','#facc15'],
+    ['Open to New Challenges',96,'Personal','#c084fc'],
+    ['Basic Computer Literacy',92,'Technical','#38bdf8'],
+    ['Basic Troubleshooting',84,'Technical','#fb923c'],
+    ['AI Tools Proficiency',90,'Technical','#f472b6'],
+    ['AI-Assisted Research & Docs',88,'Technical','#a78bfa'],
+    ['Basic Prompt Engineering',82,'Technical','#34d399']
+  ];
+  var C=2*Math.PI*28;
+  g.innerHTML=items.map(function(s){
+    return '<article class="skl-card" data-pct="'+s[1]+'" style="--sc:'+s[3]+'"><div class="skl-ring"><svg viewBox="0 0 64 64"><circle class="skl-bg" cx="32" cy="32" r="28"/><circle class="skl-fg" cx="32" cy="32" r="28" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'"/></svg><span class="skl-pct">0%</span></div><div class="skl-info"><h3>'+s[0]+'</h3><small>'+s[2]+' Skill</small></div></article>';
+  }).join('');
+  function anim(card){
+    var target=+card.dataset.pct,fg=card.querySelector('.skl-fg'),txt=card.querySelector('.skl-pct');
+    fg.style.strokeDashoffset=(C*(1-target/100)).toFixed(1);
+    var t0=performance.now();
+    function step(now){var p=Math.min(1,(now-t0)/950);txt.textContent=Math.round(target*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){anim(e.target);io.unobserve(e.target)}})},{threshold:0.15});
+  g.querySelectorAll('.skl-card').forEach(function(c){io.observe(c)});
+})();

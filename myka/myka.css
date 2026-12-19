@@ -632,3 +632,19 @@ html,body{overflow-x:clip}
 .m-menu-panel.show{opacity:1;transform:scale(1)}
 .m-menu-panel a{padding:11px 14px;border-radius:9px;color:#f8fafc;text-decoration:none;font-size:1rem;transition:background-color 180ms var(--ease)}
 .m-menu-panel a:hover{background:rgba(197,3,55,.22)}
+
+/* Circular Progress Skills (3 cols x 4 rows) */
+.skl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skl-card{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:14px;background:rgba(12,16,26,.78);border:1px solid var(--border);transition:border-color 200ms var(--ease),transform 200ms var(--ease)}
+.skl-card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.skl-ring{position:relative;width:72px;height:72px;flex:none}
+.skl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.skl-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.skl-bg{stroke:rgba(255,255,255,.12)}
+.skl-fg{stroke:var(--sc,#FF3B6B);transition:stroke-dashoffset 1.1s var(--ease)}
+.skl-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:'Courier Prime',monospace;font-size:16px;font-weight:700;color:#fff}
+.skl-info{min-width:0}
+.skl-info h3{font-size:1.12rem;font-weight:700;line-height:1.25;margin-bottom:4px}
+.skl-info small{font-family:'Courier Prime',monospace;font-size:.86rem;color:var(--dim)}
+@media(max-width:960px){.skl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.skl-grid{grid-template-columns:1fr}}

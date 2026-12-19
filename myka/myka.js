@@ -294,3 +294,36 @@
   sync();
   addEventListener('scroll', sync, { passive: true });
 })();
+
+// 7. Myka Circular Progress Skills (12 skills, 3x4)
+(function () {
+  const g = document.getElementById('mykaSkillsGrid');
+  if (!g) return;
+  const items = [
+    ['Communication Skills', 96, 'Personal', '#FF3B6B'],
+    ['Problem-Solving', 86, 'Professional', '#FB923C'],
+    ['Adaptability and Flexibility', 96, 'Personal', '#4ADE80'],
+    ['Microsoft Office Proficiency', 92, 'Technical', '#38BDF8'],
+    ['Critical Thinking', 84, 'Professional', '#A78BFA'],
+    ['Willingness to Learn', 96, 'Personal', '#FACC15'],
+    ['Time Management', 90, 'Professional', '#F472B6'],
+    ['Basic Computer Literacy', 90, 'Technical', '#34D399'],
+    ['Teamwork and Collaboration', 96, 'Personal', '#FF3B6B'],
+    ['Initiative and Self-Motivation', 96, 'Personal', '#4ADE80'],
+    ['Attention to Detail', 90, 'Professional', '#60A5FA'],
+    ['Fast Learning Ability', 94, 'Personal', '#FACC15']
+  ];
+  const C = 2 * Math.PI * 28;
+  g.innerHTML = items.map((s) =>
+    `<article class="skl-card" data-pct="${s[1]}" style="--sc:${s[3]}"><div class="skl-ring"><svg viewBox="0 0 64 64"><circle class="skl-bg" cx="32" cy="32" r="28"/><circle class="skl-fg" cx="32" cy="32" r="28" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><span class="skl-pct">0%</span></div><div class="skl-info"><h3>${s[0]}</h3><small>${s[2]} Skill</small></div></article>`
+  ).join('');
+  function anim(card) {
+    const target = +card.dataset.pct, fg = card.querySelector('.skl-fg'), txt = card.querySelector('.skl-pct');
+    fg.style.strokeDashoffset = (C * (1 - target / 100)).toFixed(1);
+    const t0 = performance.now();
+    function step(now) { const p = Math.min(1, (now - t0) / 950); txt.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%'; if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { anim(e.target); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+  g.querySelectorAll('.skl-card').forEach((c) => io.observe(c));
+})();
