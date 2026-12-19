@@ -439,3 +439,11 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .pr-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#ffffff;cursor:pointer;box-shadow:0 0 8px rgba(255,255,255,.55)}
 .pr-seek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#ffffff;cursor:pointer}
 .pr-time{font-size:12px;color:#cbd5e1;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+
+/* Desktop: show ALL 16 skills in a clean 4x4 grid (no Next button); mobile keeps Next carousel */
+@media(min-width:761px){
+  .skl-grid{grid-template-columns:repeat(4,1fr)!important;gap:14px!important}
+  .skl-page{display:contents!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+  .skl-page .tx-fill{width:var(--tw)!important}
+  .tx-nav{display:none!important}
+}

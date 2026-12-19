@@ -239,7 +239,7 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   for(var i=0;i<items.length;i+=per)pages.push(items.slice(i,i+per));
   g.innerHTML=pages.map(function(pg){
     return '<div class="skl-page">'+pg.map(function(s){
-      return '<article class="tx-card" style="--sc:'+s[2]+'"><div class="tx-top"><h3>'+s[0]+'</h3><span>'+s[1]+'%</span></div><div class="tx-track"><div class="tx-fill" data-w="'+s[1]+'"></div></div></article>';
+      return '<article class="tx-card" style="--sc:'+s[2]+';--tw:'+s[1]+'%"><div class="tx-top"><h3>'+s[0]+'</h3><span>'+s[1]+'%</span></div><div class="tx-track"><div class="tx-fill" data-w="'+s[1]+'"></div></div></article>';
     }).join('')+'</div>';
   }).join('');
   var pgEls=Array.from(g.querySelectorAll('.skl-page')),cur=0;
