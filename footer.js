@@ -193,3 +193,24 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   if(document.readyState==='complete')setTimeout(hide,320);
   else{addEventListener('load',function(){setTimeout(hide,280)},{once:true});setTimeout(hide,900)}
 })();
+
+/* ---- Performance: auto-pause Graphics & Practice videos when scrolled out of view ---- */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var gfx=document.getElementById('gfx'),playBtn=document.getElementById('cfPlay');
+  if(gfx&&playBtn){
+    new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting&&playBtn.getAttribute('aria-label')&&/Pause/i.test(playBtn.getAttribute('aria-label')))playBtn.click();
+    },{threshold:0.05}).observe(gfx);
+  }
+  var pr=document.getElementById('practice');
+  if(pr){
+    new IntersectionObserver(function(es){
+      var vis=es[0].isIntersecting;
+      pr.querySelectorAll('video').forEach(function(v){
+        if(!vis)v.pause();
+        else if(v.closest('.pr-card.active'))v.play().catch(function(){});
+      });
+    },{threshold:0.05}).observe(pr);
+  }
+})();

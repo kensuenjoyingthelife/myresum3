@@ -278,3 +278,11 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .sk-grid .sk-box{aspect-ratio:16/9;max-width:none;border-radius:12px}
 @keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media(max-width:860px){.sk-hero,.sk-grid{grid-template-columns:1fr}}
+
+/* Tighten Practice & Graphics vertical gaps on mobile */
+@media(max-width:760px){
+  .gfx-section,.practice-section{min-height:auto!important;padding-block:44px!important;justify-content:center!important;gap:14px!important}
+  .pr-header,.gfx-header{margin-bottom:4px!important}
+  .pr-stage,.cf-stage{height:clamp(220px,52vw,320px)!important;min-height:220px!important;margin-block:8px!important}
+  .pr-footer,.cf-footer{margin-top:4px!important}
+}

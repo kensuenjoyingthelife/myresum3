@@ -275,3 +275,22 @@
   }, { threshold: 0.12 });
   els.forEach((el) => io.observe(el));
 })();
+
+// 6. Floating right menu when scrolled past 1st page
+(function () {
+  const wrap = document.getElementById('mMenu');
+  const btn = document.getElementById('mMenuBtn');
+  const panel = document.getElementById('mMenuPanel');
+  if (!wrap || !btn || !panel) return;
+  function sync() { wrap.hidden = scrollY < innerHeight * 0.5; if (wrap.hidden) open(false); }
+  function open(o) {
+    btn.setAttribute('aria-expanded', o);
+    if (o) { panel.hidden = false; requestAnimationFrame(() => panel.classList.add('show')); }
+    else { panel.classList.remove('show'); setTimeout(() => { if (btn.getAttribute('aria-expanded') === 'false') panel.hidden = true; }, 180); }
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); open(btn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target)) open(false); });
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => open(false)));
+  sync();
+  addEventListener('scroll', sync, { passive: true });
+})();
