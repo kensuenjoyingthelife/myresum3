@@ -591,3 +591,9 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   .gfx-eyebrow,.pr-eyebrow,.skl-eyebrow,.ft-eyebrow{white-space:nowrap!important;font-size:clamp(10px,2.9vw,12px)!important}
   .gfx-heading,.pr-heading,.skl-title,.ft-title{white-space:nowrap!important;font-size:clamp(18px,5.6vw,28px)!important}
 }
+
+/* Mobile: keep all navbar links on ONE single line */
+@media(max-width:600px){
+  .hero-nav{flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(8px,2.7vw,14px)!important;width:100%!important}
+  .hero-nav .nav-link{white-space:nowrap!important;font-size:clamp(11px,3.1vw,14px)!important;padding-bottom:3px!important}
+}
