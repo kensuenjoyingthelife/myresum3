@@ -218,6 +218,21 @@
         </div>
       </div>
       <div class="list" id="coList"></div>
+      <!-- Company Full Details & OJT History Modal -->
+      <div id="coModal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);padding:16px;display:grid;place-items:center;">
+        <div class="card" style="width:min(380px,100%);display:grid;gap:10px;">
+          <h2 id="coModTitle">Company Details</h2>
+          <div id="coModBody" style="display:grid;gap:6px;font-size:13px;"></div>
+          <div style="border-top:1px solid var(--border);padding-top:10px;">
+            <strong style="font-size:13px;">OJT History</strong>
+            <p class="muted" id="coModHist" style="margin-top:4px;"></p>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+            <button type="button" class="btn btn-green" id="coModCopy">Copy Message</button>
+            <button type="button" class="btn" id="coModClose">Close</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: TRACKER -->
@@ -584,7 +599,7 @@
           else val += c;
         }
         if (val || row.length) { row.push(val.trim()); rows.push(row); }
-        return rows.slice(1).filter((r) => r[1]).map((r) => ({ no: r[0], name: r[1], rep: r[2] || 'HR Representative', contact: r[3] || '', moa: r[4] || '' }));
+        return rows.slice(1).filter((r) => r[1]).map((r) => ({ no: r[0], name: r[1], rep: r[2] || 'HR Representative', contact: r[3] || 'Not listed', moa: r[4] || 'Active', link: r[5] || '' }));
       }
       async function renderCompanies() {
         const list = document.getElementById('coList');
@@ -612,7 +627,7 @@
             <div class="meta">${esc(c.rep)}${c.moa ? ' · MOA: ' + esc(c.moa) : ''}${c.contact ? ' · ' + esc(c.contact) : ''}</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
               <button type="button" class="btn btn-green" data-co-mail="${idx}">Send Gmail</button>
-              <button type="button" class="btn" data-co-copy="${idx}">Copy Message</button>
+              <button type="button" class="btn" data-co-info="${idx}">Company Full Details</button>
               <button type="button" class="btn" data-co-trk="${idx}">${isTrk ? 'Tracked' : '+ Track'}</button>
             </div>
           </article>`;
@@ -620,10 +635,21 @@
         list._items = filtered;
       }
       document.getElementById('coSearch').addEventListener('input', renderCompanies);
+      const coModal = document.getElementById('coModal');
+      let coModalItem = null;
+      document.getElementById('coModClose').addEventListener('click', () => { coModal.hidden = true; });
+      coModal.addEventListener('click', (e) => { if (e.target === coModal) coModal.hidden = true; });
+      document.getElementById('coModCopy').addEventListener('click', () => {
+        if (!coModalItem) return;
+        const msg = getCover().replace(/\[Company\]/gi, coModalItem.name).replace(/\[Representative\]/gi, coModalItem.rep);
+        navigator.clipboard?.writeText(msg);
+        toast('Message copied for ' + coModalItem.name);
+      });
+
       document.getElementById('coList').addEventListener('click', (e) => {
         const list = document.getElementById('coList');
         const items = list._items || [];
-        const mi = e.target.getAttribute('data-co-mail'), ci = e.target.getAttribute('data-co-copy'), ti = e.target.getAttribute('data-co-trk');
+        const mi = e.target.getAttribute('data-co-mail'), ii = e.target.getAttribute('data-co-info'), ti = e.target.getAttribute('data-co-trk');
         function buildMsg(c) { return getCover().replace(/\[Company\]/gi, c.name).replace(/\[Representative\]/gi, c.rep); }
         function addTrack(c) {
           const arr = JSON.parse(localStorage.getItem(trkKey()) || '[]');
@@ -638,10 +664,18 @@
           const su = `OJT / Internship Application — ${getAccs()[user].name}`;
           const body = buildMsg(c);
           location.href = `mailto:?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-        } else if (ci !== null) {
-          const c = items[+ci]; if (!c) return;
-          navigator.clipboard?.writeText(buildMsg(c));
-          toast('Message copied for ' + c.name);
+        } else if (ii !== null) {
+          const c = items[+ii]; if (!c) return;
+          coModalItem = c;
+          document.getElementById('coModTitle').textContent = c.name;
+          document.getElementById('coModBody').innerHTML =
+            `<div><span class="muted">Representative:</span> <strong>${esc(c.rep)}</strong></div>` +
+            `<div><span class="muted">Contact:</span> <strong>${esc(c.contact)}</strong></div>` +
+            `<div><span class="muted">MOA Validity:</span> <strong>${esc(c.moa)}</strong></div>` +
+            (c.link ? `<div><span class="muted">MOA File:</span> <strong>${esc(c.link)}</strong></div>` : '');
+          const trk = JSON.parse(localStorage.getItem(trkKey()) || '[]').find((t) => t.co.toLowerCase() === c.name.toLowerCase());
+          document.getElementById('coModHist').textContent = trk ? `Status: ${trk.st} (Applied on ${trk.dt})` : 'No application sent yet. Tap Send Gmail or + Track to log.';
+          coModal.hidden = false;
         } else if (ti !== null) {
           const c = items[+ti]; if (!c) return;
           addTrack(c); renderCompanies(); toast('Added to OJT Tracker');
