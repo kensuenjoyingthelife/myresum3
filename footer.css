@@ -356,3 +356,25 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 }
 @keyframes abFade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.ab-card::after{animation:none}}
+
+/* Consistent About Me card size + smooth cross-slide (no blink) */
+@media(max-width:760px){
+  .about-section .ab-grid{display:grid!important;grid-template-columns:1fr!important;position:relative!important}
+  .about-section .ab-card{
+    display:block!important;
+    grid-area:1 / 1!important;
+    min-height:520px!important;
+    height:100%!important;
+    opacity:0!important;
+    pointer-events:none!important;
+    transform:translateX(28px) scale(.96)!important;
+    transition:opacity 260ms cubic-bezier(.23,1,.32,1),transform 260ms cubic-bezier(.23,1,.32,1)!important;
+    animation:none!important;
+  }
+  .about-section .ab-card.ab-active{
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:translateX(0) scale(1)!important;
+    z-index:2!important;
+  }
+}
