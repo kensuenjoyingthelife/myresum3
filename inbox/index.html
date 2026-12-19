@@ -110,6 +110,7 @@
         <input id="p" type="password" autocomplete="current-password" placeholder="Enter password" required />
         <p class="err" id="loginErr" role="alert"></p>
         <button type="submit" class="btn btn-green" style="width:100%;padding:9px;">Sign in</button>
+        <button type="button" class="btn" id="bioLoginBtn" hidden style="width:100%;padding:9px;margin-top:8px;">Sign in with Biometrics</button>
       </form>
     </section>
 
@@ -158,21 +159,46 @@
         <h2 id="profName" style="margin-bottom:4px;">Profile</h2>
         <p class="muted" style="margin-bottom:12px;">Your live website portfolio &amp; PDF resume.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Open Portfolio</a>
+          <a class="btn btn-green" id="profSite" href="https://myresum3.surge.sh" target="_blank" rel="noopener">Portfolio Web</a>
+          <a class="btn" id="profResWeb" href="https://myresum3.surge.sh/resumes/khent-resume.html" target="_blank" rel="noopener">Resume Web</a>
           <button type="button" class="btn" id="profShareQr">Share QR</button>
-          <a class="btn" id="profPdf" href="Khent-Resume.pdf" download>Download PDF</a>
-          <button type="button" class="btn" id="profOpen">Open Resume</button>
+          <button type="button" class="btn" id="profPdfBtn">Download PDF</button>
+          <button type="button" class="btn" id="profOpen">Zoom Resume</button>
         </div>
-        <p class="ok" id="dlStatus" role="status" style="margin:0 0 10px;"></p>
-        <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;" id="profPreviewWrap" title="Tap to view full screen">
+        <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;" id="profPreviewWrap" title="Tap to zoom">
           <img id="profImg" src="khent-resume.png" alt="Resume Preview" style="width:100%;height:auto;display:block;" />
         </div>
       </div>
 
-      <!-- Share Portfolio QR Modal -->
-      <div id="qrModal" hidden style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);padding:16px;display:grid;place-items:center;">
+      <!-- Download Success Popup Card -->
+      <div id="dlModal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.84);padding:16px;display:grid;place-items:center;">
         <div class="card" style="width:min(340px,100%);text-align:center;display:grid;gap:12px;">
-          <h2>Share Portfolio QR</h2>
+          <h2 style="color:#3fb950;">Download Successfully</h2>
+          <p class="muted" id="dlModalText">Saved to your File Manager (Documents folder).</p>
+          <button type="button" class="btn btn-green" id="dlModalOk">OK</button>
+        </div>
+      </div>
+
+      <!-- Sign Out Confirmation Popup Card -->
+      <div id="soModal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.84);padding:16px;display:grid;place-items:center;">
+        <div class="card" style="width:min(340px,100%);text-align:center;display:grid;gap:12px;">
+          <h2>Sign out?</h2>
+          <p class="muted">Are you sure you want to sign out of INTERNSHIP HUNTING?</p>
+          <div style="display:flex;gap:8px;justify-content:center;">
+            <button type="button" class="btn" id="soCancel">Cancel</button>
+            <button type="button" class="btn btn-green" id="soConfirm" style="background:var(--danger);">Yes, Sign out</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share Portfolio / Resume QR Modal -->
+      <div id="qrModal" hidden style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);padding:16px;display:grid;place-items:center;">
+        <div class="card" style="width:min(350px,100%);text-align:center;display:grid;gap:12px;">
+          <h2>Share QR Code</h2>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button type="button" class="btn btn-green" id="qrModePort">Portfolio Web</button>
+            <button type="button" class="btn" id="qrModeRes">Resume Web</button>
+          </div>
           <p class="muted" id="qrUrlText" style="word-break:break-all;"></p>
           <div id="qrBox" style="width:200px;height:200px;margin:0 auto;padding:10px;background:#fff;border-radius:10px;display:grid;place-items:center;"></div>
           <div style="display:flex;gap:8px;justify-content:center;">
@@ -182,17 +208,19 @@
         </div>
       </div>
 
-      <!-- Fullscreen Resume Viewer Modal -->
-      <div id="resModal" hidden style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);padding:16px;overflow:auto;display:grid;place-items:center;">
-        <div style="width:min(760px,100%);display:grid;gap:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#fff;">Resume Preview</strong>
-            <div style="display:flex;gap:8px;">
-              <a class="btn btn-green" id="resModalPdf" href="Khent-Resume.pdf" target="_blank" rel="noopener">Open PDF File</a>
-              <button type="button" class="btn" id="resModalClose">Close</button>
-            </div>
+      <!-- Fullscreen Unlimited Zoom Resume Viewer Modal -->
+      <div id="resModal" hidden style="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.95);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#161b22;border-bottom:1px solid #30363d;flex:none;gap:8px;">
+          <strong style="color:#fff;font-size:14px;" id="zoomPct">100%</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn" id="zOut">-</button>
+            <button type="button" class="btn" id="zReset">Reset</button>
+            <button type="button" class="btn" id="zIn">+</button>
+            <button type="button" class="btn btn-green" id="resModalClose">Close</button>
           </div>
-          <img id="resModalImg" src="khent-resume.png" alt="Full Resume" style="width:100%;height:auto;border-radius:6px;background:#fff;" />
+        </div>
+        <div id="zoomStage" style="flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch;">
+          <img id="resModalImg" src="khent-resume.png" alt="Full Resume" style="width:100%;height:auto;display:block;border-radius:4px;background:#fff;transform-origin:top left;transition:width 120ms ease-out;" />
         </div>
       </div>
 
@@ -207,6 +235,13 @@
           <p class="ok" id="profMsg" role="status"></p>
           <button type="submit" class="btn btn-green" style="width:100%;padding:9px;">Save Changes</button>
         </form>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <strong style="font-size:13px;">Biometric Login</strong>
+            <p class="muted" style="font-size:12px;">Use Fingerprint / Face to sign in</p>
+          </div>
+          <button type="button" class="btn" id="bioToggleBtn">Enable</button>
+        </div>
       </div>
     </section>
   </main>
@@ -233,8 +268,8 @@
   <script>
     (function () {
       const DEF = {
-        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', pdf: 'Khent-Resume.pdf', img: 'khent-resume.png' },
-        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', pdf: 'Myka-Resume.pdf', img: 'myka-resume.png' }
+        khent: { pass: '!123Qw', name: 'Khent Andrei G. Tenchavez', site: 'https://myresum3.surge.sh', resWeb: 'https://myresum3.surge.sh/resumes/khent-resume.html', pdf: 'Khent-Resume.pdf', img: 'khent-resume.png' },
+        myka:  { pass: '!123Qw', name: 'Myka Angeline R. Caberto', site: 'https://myresum3.surge.sh/myka', resWeb: 'https://myresum3.surge.sh/resumes/myka-resume.html', pdf: 'Myka-Resume.pdf', img: 'myka-resume.png' }
       };
       function getAccs() {
         try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem('ojt_accounts') || '{}')); } catch { return DEF; }
@@ -308,6 +343,7 @@
               <a class="btn btn-green" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Opportunity — ' + m.company)}&body=${encodeURIComponent('Good day,\n\nThank you so much for reaching out regarding the internship opportunity at ' + m.company + '. I would be glad to attend an interview at your earliest convenience. Please let me know your preferred date and time.\n\nBest regards,')}">Accept Interview</a>
               <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: Internship Schedule — ' + m.company)}&body=${encodeURIComponent('Good day,\n\nThank you for your message regarding ' + m.company + '. May I kindly ask for the schedule and any requirements I should prepare?\n\nBest regards,')}">Ask Schedule</a>
               <a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Thank You — ' + m.company)}&body=${encodeURIComponent('Good day,\n\nThank you very much for considering my application for an internship at ' + m.company + '. I look forward to hearing from you.\n\nBest regards,')}">Thank You</a>
+              <button type="button" class="btn" data-addtrk="${esc(m.company)}">+ Track</button>
               <button type="button" class="btn" data-del="${m.id}">Delete</button>
             </div>
           </article>`).join('');
@@ -316,6 +352,14 @@
         }
       }
       document.getElementById('msgList').addEventListener('click', async (e) => {
+        const coTrk = e.target.getAttribute('data-addtrk');
+        if (coTrk) {
+          const items = JSON.parse(localStorage.getItem('ojt_tracker_' + user) || '[]');
+          items.unshift({ id: Date.now(), co: coTrk, st: 'Applied', dt: new Date().toLocaleDateString() });
+          localStorage.setItem('ojt_tracker_' + user, JSON.stringify(items));
+          e.target.textContent = 'Tracked!';
+          return;
+        }
         const id = e.target.getAttribute('data-del');
         if (!id) return;
         await fetch(SB_URL + '/ojt_inquiries?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: SB_H });
@@ -355,33 +399,66 @@
       function renderProfile() {
         const acc = getAccs()[user];
         const imgFile = acc.img || (user === 'myka' ? 'myka-resume.png' : 'khent-resume.png');
+        const resWeb = acc.resWeb || (user === 'myka' ? 'https://myresum3.surge.sh/resumes/myka-resume.html' : 'https://myresum3.surge.sh/resumes/khent-resume.html');
         document.getElementById('profName').textContent = acc.name;
         document.getElementById('profSite').href = acc.site;
-        const pdf = document.getElementById('profPdf');
-        pdf.href = acc.pdf;
-        pdf.setAttribute('download', acc.pdf);
+        document.getElementById('profResWeb').href = resWeb;
         document.getElementById('profImg').src = imgFile;
         document.getElementById('resModalImg').src = imgFile;
-        document.getElementById('resModalPdf').href = acc.pdf;
-        document.getElementById('dlStatus').textContent = '';
         document.getElementById('pName').value = acc.name;
         document.getElementById('pPass').value = '';
         document.getElementById('profMsg').textContent = '';
+        syncBioBtn();
       }
 
-      document.getElementById('profPdf').addEventListener('click', () => {
-        const st = document.getElementById('dlStatus');
-        st.textContent = 'Resume PDF downloaded! Tap "Open Resume" to view.';
-      });
-      const resModal = document.getElementById('resModal');
-      document.getElementById('profOpen').addEventListener('click', () => { resModal.hidden = false; });
-      document.getElementById('profPreviewWrap').addEventListener('click', () => { resModal.hidden = false; });
-      document.getElementById('resModalClose').addEventListener('click', () => { resModal.hidden = true; });
-      resModal.addEventListener('click', (e) => { if (e.target === resModal) resModal.hidden = true; });
+      // Real PDF download to Android File Manager (Documents) + confirmation popup card
+      const dlModal = document.getElementById('dlModal');
+      document.getElementById('dlModalOk').addEventListener('click', () => { dlModal.hidden = true; });
+      dlModal.addEventListener('click', (e) => { if (e.target === dlModal) dlModal.hidden = true; });
 
-      // Feature 1: 1-Tap Share Portfolio QR
+      document.getElementById('profPdfBtn').addEventListener('click', async () => {
+        const acc = getAccs()[user];
+        const btn = document.getElementById('profPdfBtn');
+        btn.textContent = 'Saving...';
+        try {
+          const FS = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+          if (FS) {
+            const resp = await fetch(acc.pdf);
+            const blob = await resp.blob();
+            const b64 = await new Promise((res) => { const r = new FileReader(); r.onloadend = () => res(r.result.split(',')[1]); r.readAsDataURL(blob); });
+            await FS.writeFile({ path: acc.pdf, data: b64, directory: 'DOCUMENTS' });
+            document.getElementById('dlModalText').textContent = `Download successfully! Check "${acc.pdf}" in your File Manager (Documents folder).`;
+            dlModal.hidden = false;
+          } else {
+            const a = document.createElement('a'); a.href = acc.pdf; a.download = acc.pdf; document.body.appendChild(a); a.click(); a.remove();
+            document.getElementById('dlModalText').textContent = `Download successfully! Check "${acc.pdf}" in your File Manager (Downloads folder).`;
+            dlModal.hidden = false;
+          }
+        } catch {
+          window.open('https://myresum3.surge.sh/inbox/' + acc.pdf, '_blank');
+          document.getElementById('dlModalText').textContent = `Opened "${acc.pdf}" in browser to save to your File Manager.`;
+          dlModal.hidden = false;
+        } finally {
+          btn.textContent = 'Download PDF';
+        }
+      });
+
+      // Unlimited Zoom In / Out on Resume Preview
+      const resModal = document.getElementById('resModal');
+      const resImg = document.getElementById('resModalImg');
+      const zoomPct = document.getElementById('zoomPct');
+      let zoom = 100;
+      function setZoom(z) { zoom = Math.max(50, Math.min(500, z)); resImg.style.width = zoom + '%'; zoomPct.textContent = zoom + '%'; }
+      document.getElementById('profOpen').addEventListener('click', () => { setZoom(100); resModal.hidden = false; });
+      document.getElementById('profPreviewWrap').addEventListener('click', () => { setZoom(100); resModal.hidden = false; });
+      document.getElementById('zIn').addEventListener('click', () => setZoom(zoom + 50));
+      document.getElementById('zOut').addEventListener('click', () => setZoom(zoom - 50));
+      document.getElementById('zReset').addEventListener('click', () => setZoom(100));
+      document.getElementById('resModalClose').addEventListener('click', () => { resModal.hidden = true; });
+
+      // Share QR Modal: Portfolio Web vs Resume Web
       const qrModal = document.getElementById('qrModal');
-      let qrLibLoaded = null;
+      let qrLibLoaded = null, qrMode = 'port';
       function loadQrLib() {
         return qrLibLoaded || (qrLibLoaded = new Promise((ok, fail) => {
           if (window.qrcode) return ok();
@@ -390,25 +467,60 @@
           s.onload = ok; s.onerror = fail; document.head.appendChild(s);
         }));
       }
-      document.getElementById('profShareQr').addEventListener('click', () => {
-        const url = getAccs()[user].site;
+      function renderQr() {
+        const acc = getAccs()[user];
+        const url = qrMode === 'res' ? (acc.resWeb || 'https://myresum3.surge.sh/resumes/' + user + '-resume.html') : acc.site;
+        document.getElementById('qrModePort').classList.toggle('btn-green', qrMode === 'port');
+        document.getElementById('qrModeRes').classList.toggle('btn-green', qrMode === 'res');
         document.getElementById('qrUrlText').textContent = url;
         const box = document.getElementById('qrBox');
         box.innerHTML = '<small style="color:#444;">Loading...</small>';
-        qrModal.hidden = false;
         loadQrLib().then(() => {
           const q = qrcode(0, 'M'); q.addData(url); q.make();
           box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
         }).catch(() => { box.innerHTML = '<small style="color:#444;">Needs internet for QR</small>'; });
-      });
+      }
+      document.getElementById('profShareQr').addEventListener('click', () => { qrMode = 'port'; qrModal.hidden = false; renderQr(); });
+      document.getElementById('qrModePort').addEventListener('click', () => { qrMode = 'port'; renderQr(); });
+      document.getElementById('qrModeRes').addEventListener('click', () => { qrMode = 'res'; renderQr(); });
       document.getElementById('qrCopyBtn').addEventListener('click', () => {
-        const url = getAccs()[user].site;
-        navigator.clipboard?.writeText(url);
+        navigator.clipboard?.writeText(document.getElementById('qrUrlText').textContent);
         document.getElementById('qrCopyBtn').textContent = 'Copied!';
         setTimeout(() => { document.getElementById('qrCopyBtn').textContent = 'Copy Link'; }, 1500);
       });
       document.getElementById('qrCloseBtn').addEventListener('click', () => { qrModal.hidden = true; });
       qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.hidden = true; });
+
+      // Biometric Login (Capacitor NativeBiometric)
+      const bioToggleBtn = document.getElementById('bioToggleBtn');
+      const bioLoginBtn = document.getElementById('bioLoginBtn');
+      function syncBioBtn() {
+        const saved = localStorage.getItem('ojt_bio_user');
+        bioToggleBtn.textContent = saved === user ? 'Enabled' : 'Enable';
+        bioToggleBtn.classList.toggle('btn-green', saved === user);
+        bioLoginBtn.hidden = !saved;
+      }
+      bioToggleBtn.addEventListener('click', () => {
+        if (localStorage.getItem('ojt_bio_user') === user) localStorage.removeItem('ojt_bio_user');
+        else localStorage.setItem('ojt_bio_user', user);
+        syncBioBtn();
+      });
+      bioLoginBtn.addEventListener('click', async () => {
+        const saved = localStorage.getItem('ojt_bio_user');
+        if (!saved) return;
+        try {
+          const Bio = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativeBiometric;
+          if (Bio) {
+            await Bio.verifyIdentity({ reason: 'Sign in to INTERNSHIP HUNTING', title: 'Biometric Login' });
+            enter(saved);
+          } else {
+            document.getElementById('loginErr').textContent = 'Biometrics only works on the installed Android app.';
+          }
+        } catch {
+          document.getElementById('loginErr').textContent = 'Biometric authentication cancelled.';
+        }
+      });
+      syncBioBtn();
 
       // Feature 3: OJT Application Tracker
       const STATES = ['Applied', 'Interview', 'Accepted'];
@@ -476,10 +588,17 @@
         document.getElementById('loginErr').textContent = '';
         enter(u);
       });
-      logoutBtn.addEventListener('click', () => {
+      // Sign Out Confirmation
+      const soModal = document.getElementById('soModal');
+      logoutBtn.addEventListener('click', () => { soModal.hidden = false; });
+      document.getElementById('soCancel').addEventListener('click', () => { soModal.hidden = true; });
+      soModal.addEventListener('click', (e) => { if (e.target === soModal) soModal.hidden = true; });
+      document.getElementById('soConfirm').addEventListener('click', () => {
+        soModal.hidden = true;
         user = null; try { sessionStorage.removeItem('inbox_user'); } catch {}
         Object.values(tabs).forEach((t) => { t.hidden = true; });
         bnav.hidden = true; logoutBtn.hidden = true; loginView.hidden = false;
+        syncBioBtn();
       });
       try { const s = sessionStorage.getItem('inbox_user'); if (s && getAccs()[s]) enter(s); } catch {}
     })();
