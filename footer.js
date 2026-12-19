@@ -235,7 +235,7 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
     ['AI-Assisted Research & Docs',88,'#a78bfa'],
     ['Basic Prompt Engineering',82,'#34d399']
   ];
-  var per=5,pages=[];
+  var per=6,pages=[];
   for(var i=0;i<items.length;i+=per)pages.push(items.slice(i,i+per));
   g.innerHTML=pages.map(function(pg){
     return '<div class="skl-page">'+pg.map(function(s){

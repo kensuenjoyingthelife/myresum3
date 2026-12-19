@@ -395,3 +395,6 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .tx-nav button:active{transform:scale(.97)}
 .tx-info{font-size:13px;color:#cbd5e1;min-width:52px;text-align:center}
 @media(prefers-reduced-motion:reduce){.tx-fill{animation:none}}
+
+/* 6 skills per page (2 cols x 3 rows on desktop, 1 col mobile) */
+.skl-page{grid-template-columns:repeat(2,1fr)!important;align-content:start!important}@media(max-width:720px){.skl-page{grid-template-columns:1fr!important}}
