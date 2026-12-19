@@ -11,7 +11,7 @@
     t.setAttribute('aria-label',off?'Turn lights on':'Turn lights off');l.textContent=off?'Lights off':'Lights on';
     try{localStorage.setItem('lights',off?'off':'on')}catch(e){}}
   t.addEventListener('click',function(){set(!b.classList.contains('lights-off'))});
-  var s=null;try{s=localStorage.getItem('lights')}catch(e){}set(s==='off');paint();
+  set(false);paint();
 })();
 
 
