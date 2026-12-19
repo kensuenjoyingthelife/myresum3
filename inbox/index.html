@@ -160,10 +160,10 @@
     <!-- LOGIN -->
     <section class="card login-card" id="loginView">
       <h1>INTERNSHIP HUNTING</h1>
-      <p class="muted" style="margin-bottom:14px;">Manage internship inquiries, visitors, and your resume.</p>
+      <p class="muted" style="margin-bottom:14px;">Automate internship email outreach, manage inquiries, track applications, and share your resume.</p>
       <form id="loginForm" novalidate>
         <label for="u">Username</label>
-        <input id="u" type="text" autocomplete="username" placeholder="khent or myka" required />
+        <input id="u" type="text" autocomplete="username" placeholder="Enter username" required />
         <label for="p">Password</label>
         <input id="p" type="password" autocomplete="current-password" placeholder="Enter password" required />
         <p class="err" id="loginErr" role="alert"></p>
@@ -766,10 +766,10 @@
           if (Bio) {
             await Bio.verifyIdentity({ reason: 'Sign in to INTERNSHIP HUNTING', title: 'Biometric Login' });
           } else {
-            await new Promise((r) => setTimeout(r, 1500));
+            await new Promise((r) => setTimeout(r, 2000));
           }
           setBioState('verifying', 'VERIFYING...', 'Matching biometric identity');
-          await new Promise((r) => setTimeout(r, 1500));
+          await new Promise((r) => setTimeout(r, 2000));
           setBioState('granted', 'ACCESS GRANTED', 'Welcome back!');
           await new Promise((r) => setTimeout(r, 700));
           bioScanModal.hidden = true;
