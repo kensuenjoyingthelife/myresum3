@@ -542,3 +542,13 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   100%{left:110%}
 }
 @media(prefers-reduced-motion:reduce){.tx-fill,.tx-fill::after{animation:none!important}}
+
+/* Minimal monochrome: white and dark grey sweeping progress bar */
+.tx-fill{
+  background:linear-gradient(90deg,#3f3f46 0%,#e4e4e7 35%,#52525b 70%,#3f3f46 100%)!important;
+  background-size:200% 100%!important;
+  box-shadow:0 0 8px rgba(255,255,255,.18)!important;
+}
+.tx-fill::after{
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.9) 50%,transparent 100%)!important;
+}
