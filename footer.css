@@ -398,3 +398,23 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 
 /* 6 skills per page (2 cols x 3 rows on desktop, 1 col mobile) */
 .skl-page{grid-template-columns:repeat(2,1fr)!important;align-content:start!important}@media(max-width:720px){.skl-page{grid-template-columns:1fr!important}}
+
+/* 1. Practice section: pull header down & footer up tight to the video card */
+@media(max-width:760px){
+  .practice-section{justify-content:center!important;gap:0!important;padding-block:28px!important}
+  .pr-header{margin-bottom:-28px!important;position:relative;z-index:3}
+  .pr-stage{height:auto!important;min-height:190px!important;margin:0!important;padding-block:0!important}
+  .pr-footer{margin-top:-24px!important;position:relative;z-index:3;padding-top:0!important}
+}
+
+/* 2. INTERN OPPORTUNITY single line + 1.1rem margin-bottom on message & Send Inquiry */
+.ft-form-title{white-space:nowrap!important;font-size:clamp(20px,5.4vw,27px)!important}
+.ft-form textarea,.ft-send{margin-bottom:1.1rem!important}
+.ft-note{margin-top:0!important}
+
+/* 3. Thin, minimal white progress bars (shadcn progress-03 style) */
+.tx-card{padding:14px 16px!important;gap:8px!important;background:rgba(18,19,24,.72)!important;border:1px solid rgba(255,255,255,.16)!important}
+.tx-top h3{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;font-size:15px!important;font-weight:500!important;color:#f8f9fa!important}
+.tx-top span{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;font-size:14px!important;font-weight:600!important;font-variant-numeric:tabular-nums!important;color:#ffffff!important}
+.tx-track{height:6px!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;border:0!important;overflow:hidden!important}
+.tx-fill{height:100%!important;background:#ffffff!important;background-image:none!important;animation:none!important;border-radius:999px!important;transition:width 650ms cubic-bezier(.23,1,.32,1)!important}
