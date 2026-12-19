@@ -246,3 +246,11 @@ html,body{overflow-x:clip}
 
 /* Smooth scroll + scrolled menu nav links */
 html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoration:none}.mn-sep{border:0;border-top:1px solid rgba(255,255,255,.16);margin:4px 6px}
+
+/* Clean inline text badges (no background, no bold, colored font only) */
+.inline-badge{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;font-weight:400!important;border-radius:0!important}
+.inline-badge .badge-dot{display:none!important}
+.badge-anchor:nth-of-type(1) .inline-badge{color:#FB923C!important}
+.badge-anchor:nth-of-type(2) .inline-badge{color:#4ADE80!important}
+.badge-anchor:nth-of-type(3) .inline-badge{color:#FACC15!important}
+.greeting-text{transition:opacity 240ms cubic-bezier(.23,1,.32,1);font-size:clamp(.78rem,.72rem + .28vw,.95rem)}

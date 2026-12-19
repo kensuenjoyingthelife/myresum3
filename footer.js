@@ -183,3 +183,54 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
     a.addEventListener('click',function(){if(btn&&pnl&&!pnl.hidden)btn.click()});
   });
 })();
+
+/* ---- Time-based Philippine dialect greeting (rotates every 2s) ---- */
+(function(){
+  var el=document.getElementById('greetingText');if(!el)return;
+  var D={
+    am:[
+      "Hi, Good Morning, I'm Khent, I'm currently looking for a company to intern, thank you",
+      "Kumusta, Magandang Umaga, ako si Khent, naghahanap ako ng kumpanya para sa internship, salamat",
+      "Maayong Buntag, ako si Khent, nangita ko ug kumpanya para mag-intern, salamat",
+      "Naimbag a Bigat, siak ni Khent, agbirbirokak ti kumpanya nga pag-internak, agyamanak",
+      "Mayap a Abak, aku i Khent, manintun kung kumpanya para mag-intern, salamat",
+      "Maayong Aga, ako si Khent, nagapangita ko sang kumpanya para sa internship, salamat",
+      "Marhay na Aga, ako si Khent, naghahanap ako nin kumpanya para mag-intern, salamat",
+      "Maupay nga Aga, ako hi Khent, namimiling ako hin kumpanya para mag-intern, salamat",
+      "Masantos ya Kabwasan, siak si Khent, manaanap ak na kumpanya parad internship, salamat",
+      "Buenas Dias, yo si Khent, ta busca yo un kumpanya para internship, gracias"
+    ],
+    pm:[
+      "Hi, Good Afternoon, I'm Khent, I'm currently looking for a company to intern, thank you",
+      "Kumusta, Magandang Hapon, ako si Khent, naghahanap ako ng kumpanya para sa internship, salamat",
+      "Maayong Hapon, ako si Khent, nangita ko ug kumpanya para mag-intern, salamat",
+      "Naimbag a Malem, siak ni Khent, agbirbirokak ti kumpanya nga pag-internak, agyamanak",
+      "Mayap a Gatpanapun, aku i Khent, manintun kung kumpanya para mag-intern, salamat",
+      "Maayong Hapon, ako si Khent, nagapangita ko sang kumpanya para sa internship, salamat",
+      "Marhay na Hapon, ako si Khent, naghahanap ako nin kumpanya para mag-intern, salamat",
+      "Maupay nga Kulop, ako hi Khent, namimiling ako hin kumpanya para mag-intern, salamat",
+      "Masantos ya Ngarem, siak si Khent, manaanap ak na kumpanya parad internship, salamat",
+      "Buenas Tardes, yo si Khent, ta busca yo un kumpanya para internship, gracias"
+    ],
+    eve:[
+      "Hi, Good Evening, I'm Khent, I'm currently looking for a company to intern, thank you",
+      "Kumusta, Magandang Gabi, ako si Khent, naghahanap ako ng kumpanya para sa internship, salamat",
+      "Maayong Gabii, ako si Khent, nangita ko ug kumpanya para mag-intern, salamat",
+      "Naimbag a Rabii, siak ni Khent, agbirbirokak ti kumpanya nga pag-internak, agyamanak",
+      "Mayap a Bengi, aku i Khent, manintun kung kumpanya para mag-intern, salamat",
+      "Maayong Gab-i, ako si Khent, nagapangita ko sang kumpanya para sa internship, salamat",
+      "Marhay na Banggi, ako si Khent, naghahanap ako nin kumpanya para mag-intern, salamat",
+      "Maupay nga Gab-i, ako hi Khent, namimiling ako hin kumpanya para mag-intern, salamat",
+      "Masantos ya Labi, siak si Khent, manaanap ak na kumpanya parad internship, salamat",
+      "Buenas Noches, yo si Khent, ta busca yo un kumpanya para internship, gracias"
+    ]
+  };
+  var i=0;
+  function list(){var h=new Date().getHours();return h<12?D.am:h<18?D.pm:D.eve}
+  function tick(){
+    var L=list();
+    el.style.opacity='0';
+    setTimeout(function(){el.textContent=L[i%L.length];i++;el.style.opacity='1'},180);
+  }
+  setTimeout(function(){tick();setInterval(tick,2000)},1200);
+})();
