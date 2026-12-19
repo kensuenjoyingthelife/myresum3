@@ -250,3 +250,22 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   g.querySelectorAll('.skl-card').forEach(function(c){io.observe(c)});
 })();
 
+
+/* ---- About Me mobile Next carousel (loops endlessly) ---- */
+(function(){
+  var sec=document.getElementById('about');if(!sec)return;
+  var cards=Array.from(sec.querySelectorAll('.ab-card'));if(cards.length<2)return;
+  var i=0;
+  var nav=document.createElement('div');nav.className='ab-nav';
+  nav.innerHTML='<button type="button" id="abPrev" aria-label="Previous card">&lt; Prev</button><span class="ab-dot-info" id="abInfo"></span><button type="button" id="abNext" aria-label="Next card">Next &gt;</button>';
+  cards[0].parentNode.parentNode.appendChild(nav);
+  var info=nav.querySelector('#abInfo');
+  function show(n){
+    i=(n+cards.length)%cards.length;
+    cards.forEach(function(c,idx){c.classList.toggle('ab-active',idx===i)});
+    info.textContent=(i+1)+' / '+cards.length;
+  }
+  nav.querySelector('#abPrev').addEventListener('click',function(){show(i-1)});
+  nav.querySelector('#abNext').addEventListener('click',function(){show(i+1)});
+  show(0);
+})();

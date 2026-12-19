@@ -329,3 +329,30 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 .ft-err{margin:0!important;min-height:0!important}
 .ft-note{margin-top:-18px!important;display:block!important}
 @media(max-width:860px){.ft-form{margin-top:0!important;padding:20px!important}}
+
+/* 17px placeholders + 1.4 line-height on form card + stretch to bottom on mobile */
+.ft-form,.ft-form *{line-height:1.4!important}
+.ft-form input::placeholder,.ft-form textarea::placeholder{font-size:17px!important}
+@media(max-width:860px){
+  .ft-inner{padding-bottom:16px!important}
+  .ft-form{min-height:calc(100dvh - 120px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;margin-bottom:0!important}
+  .ft-copy{margin-top:18px!important;padding-bottom:16px!important}
+}
+
+/* About Me cards: looping right-top to bottom-left gradient + mobile Next carousel */
+.ab-card{position:relative;overflow:hidden;line-height:1.4!important}
+.ab-card *{line-height:1.4!important}
+.ab-card::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(225deg,rgba(255,255,255,.08) 0%,transparent 35%,transparent 65%,rgba(255,255,255,.06) 100%);background-size:220% 220%;animation:abGradLoop 7s linear infinite}
+@keyframes abGradLoop{0%{background-position:100% 0}100%{background-position:0 100%}}
+.ab-nav{display:none;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.ab-nav button{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#111215;color:#f8f9fa;border:1px solid rgba(255,255,255,.35);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 180ms cubic-bezier(.23,1,.32,1)}
+.ab-nav button:active{transform:scale(.97)}
+.ab-nav .ab-dot-info{font-size:13px;color:#cbd5e1;min-width:44px;text-align:center}
+@media(max-width:760px){
+  .about-section .ab-grid{display:block!important}
+  .about-section .ab-card{display:none!important}
+  .about-section .ab-card.ab-active{display:block!important;animation:abFade 220ms cubic-bezier(.23,1,.32,1)}
+  .ab-nav{display:flex!important}
+}
+@keyframes abFade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.ab-card::after{animation:none}}
