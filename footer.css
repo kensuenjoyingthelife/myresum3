@@ -243,3 +243,6 @@ html,body{overflow-x:clip}
 
 /* Equal height single-line hero buttons on mobile */
 .hero-actions{align-items:stretch!important}.hero-actions a,.hero-actions button{white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important}@media(max-width:520px){.hero-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.hero-actions a,.hero-actions button{padding:12px 10px!important;font-size:13px!important;width:100%!important}}
+
+/* Smooth scroll + scrolled menu nav links */
+html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoration:none}.mn-sep{border:0;border-top:1px solid rgba(255,255,255,.16);margin:4px 6px}

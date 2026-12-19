@@ -172,3 +172,14 @@ document.getElementById('cdX')&&document.getElementById('cdX').addEventListener(
   document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))open(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
 })();
+
+/* ---- Show navbar links inside bottom-right settings menu when scrolled past 1st page ---- */
+(function(){
+  var mn=document.getElementById('mnNav'),btn=document.getElementById('navMenuBtn'),pnl=document.getElementById('navMenuPanel');
+  if(!mn)return;
+  function sync(){mn.hidden=scrollY<innerHeight*0.55}
+  sync();addEventListener('scroll',sync,{passive:true});
+  document.querySelectorAll('.mn-link').forEach(function(a){
+    a.addEventListener('click',function(){if(btn&&pnl&&!pnl.hidden)btn.click()});
+  });
+})();
