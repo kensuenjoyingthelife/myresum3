@@ -473,3 +473,20 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   100%{background-position:300% 50%}
 }
 @media(prefers-reduced-motion:reduce){.tx-fill{animation:none!important}}
+
+/* Seamless left-to-right RGB gradient wave (red -> white -> yellow -> violet) */
+.tx-fill{
+  background:linear-gradient(90deg,#b91c1c 0%,#f8fafc 25%,#facc15 50%,#7c3aed 75%,#b91c1c 100%)!important;
+  background-size:200% 100%!important;
+  animation:txRgbFlow 3.8s linear infinite!important;
+  box-shadow:0 0 12px rgba(250,204,21,.22)!important;
+}
+.skl-grid .tx-card:nth-child(4n+1) .tx-fill{animation-delay:0s!important}
+.skl-grid .tx-card:nth-child(4n+2) .tx-fill{animation-delay:-0.95s!important}
+.skl-grid .tx-card:nth-child(4n+3) .tx-fill{animation-delay:-1.9s!important}
+.skl-grid .tx-card:nth-child(4n+4) .tx-fill{animation-delay:-2.85s!important}
+@keyframes txRgbFlow{
+  0%{background-position:200% 50%}
+  100%{background-position:0% 50%}
+}
+@media(prefers-reduced-motion:reduce){.tx-fill{animation:none!important}}
