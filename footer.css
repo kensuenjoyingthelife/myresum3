@@ -458,3 +458,18 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   .skl-grid .tx-top span{font-size:16px!important}
   .skl-grid .tx-track{height:7px!important}
 }
+
+/* Looping wavy RGB dark gradient on Skills progress bars (yellow, magenta, red, violet) */
+.tx-fill{
+  background:linear-gradient(90deg,#a16207 0%,#be185d 25%,#b91c1c 50%,#6d28d9 75%,#a16207 100%)!important;
+  background-size:300% 100%!important;
+  animation:txRgbWave 4.5s linear infinite!important;
+  box-shadow:0 0 10px rgba(190,24,93,.35)!important;
+}
+.skl-grid .tx-card:nth-child(2n) .tx-fill{animation-delay:-1.1s!important}
+.skl-grid .tx-card:nth-child(3n) .tx-fill{animation-delay:-2.2s!important}
+@keyframes txRgbWave{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+@media(prefers-reduced-motion:reduce){.tx-fill{animation:none!important}}
