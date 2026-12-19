@@ -123,8 +123,8 @@
     @keyframes skM { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
     /* Biometric Scanner Overlay */
     .bio-ov { position: fixed; inset: 0; z-index: 120; background: rgba(6, 9, 15, 0.96); display: grid; place-items: center; padding: 20px; }
-    .bio-box { width: min(300px, 100%); text-align: center; display: grid; gap: 18px; justify-items: center; }
-    .bio-stage { position: relative; width: 176px; height: 196px; display: grid; place-items: center; border-radius: 22px; border: 1.5px solid var(--bc, #38bdf8); background: radial-gradient(circle, rgba(56,189,248,.12), transparent 72%); box-shadow: 0 0 36px var(--bglow, rgba(56,189,248,.28)); overflow: hidden; transition: border-color 240ms var(--ease), box-shadow 240ms var(--ease); }
+    .bio-box { width: min(300px, 100%); text-align: center; display: grid; gap: 18px; justify-items: center; transform: translateY(-20px); }
+    .bio-stage { position: relative; width: 176px; height: 196px; display: grid; place-items: center; border: 0; background: transparent; box-shadow: none; overflow: hidden; }
     .bio-fp { width: 126px; height: 150px; object-fit: contain; filter: drop-shadow(0 0 10px var(--bc, #38bdf8)); opacity: .92; transition: filter 240ms var(--ease), transform 240ms var(--ease); }
     .bio-laser { position: absolute; left: 8%; right: 8%; height: 3px; border-radius: 999px; background: var(--bc, #38bdf8); box-shadow: 0 0 14px var(--bc, #38bdf8), 0 0 28px var(--bc, #38bdf8); animation: bioScan 1.35s ease-in-out infinite; }
     .bio-status { font-family: ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bc, #38bdf8); }
@@ -198,8 +198,14 @@
       <div class="list" id="visList"></div>
     </section>
 
-    <!-- TAB 3: COMPANIES (ICS for OJT — 67 Partners) -->
+    <!-- TAB 3: COMPANIES (ICS for OJT Partners + Opportunities Stats) -->
     <section id="tabCompanies" hidden>
+      <div class="card" style="margin-bottom:12px;display:grid;gap:12px;">
+        <div style="border-bottom:1px solid var(--border);padding-bottom:10px;"><b style="font-size:22px;display:block;line-height:1.1;">67</b><span class="muted">Partner Companies</span></div>
+        <div style="border-bottom:1px solid var(--border);padding-bottom:10px;"><b style="font-size:22px;display:block;line-height:1.1;">2,883</b><span class="muted">BSIT Internship Opportunities</span></div>
+        <div style="border-bottom:1px solid var(--border);padding-bottom:10px;"><b style="font-size:22px;display:block;line-height:1.1;">100+</b><span class="muted">Company Employees</span></div>
+        <div><small class="muted" style="letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:3px;">LOCATIONS NEAR RODRIGUEZ, RIZAL</small><strong style="font-size:13.5px;">NCR &middot; Bulacan &middot; Laguna &middot; Cavite</strong></div>
+      </div>
       <div class="card" style="margin-bottom:12px;">
         <div class="row" style="margin-bottom:8px;">
           <div><h2>OJT Partner Companies</h2><p class="muted" id="coCount">Loading...</p></div>
@@ -248,6 +254,7 @@
           <button type="button" class="btn" id="profShareQr">Share QR</button>
           <button type="button" class="btn" id="profPdfBtn">Download PDF</button>
           <button type="button" class="btn" id="profOpen">Zoom Resume</button>
+          <button type="button" class="btn" id="profHideRes">Hide Resume</button>
         </div>
         <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;" id="profPreviewWrap" title="Tap to zoom">
           <img id="profImg" src="khent-resume.png" alt="Resume Preview" style="width:100%;height:auto;display:block;" />
@@ -596,7 +603,7 @@
           if (coFilter === 'open' && isTrk) return false;
           return !q || c.name.toLowerCase().includes(q) || c.rep.toLowerCase().includes(q);
         });
-        document.getElementById('coCount').textContent = `${filtered.length} of ${allCompanies.length} partner companies`;
+        document.getElementById('coCount').textContent = `${filtered.length} of 2,883 companies`;
         if (!filtered.length) { list.innerHTML = '<div class="empty">No matching companies found.</div>'; return; }
         list.innerHTML = filtered.map((c, idx) => {
           const isTrk = tracked.has(c.name.toLowerCase());
@@ -685,6 +692,12 @@
       document.getElementById('zOut').addEventListener('click', () => setZoom(zoom - 50));
       document.getElementById('zReset').addEventListener('click', () => setZoom(100));
       document.getElementById('resModalClose').addEventListener('click', () => { resModal.hidden = true; });
+      const hideResBtn = document.getElementById('profHideRes');
+      const prevWrap = document.getElementById('profPreviewWrap');
+      hideResBtn.addEventListener('click', () => {
+        prevWrap.hidden = !prevWrap.hidden;
+        hideResBtn.textContent = prevWrap.hidden ? 'Show Resume' : 'Hide Resume';
+      });
 
       // Share QR Modal: Portfolio Web vs Resume Web
       const qrModal = document.getElementById('qrModal');
@@ -753,10 +766,10 @@
           if (Bio) {
             await Bio.verifyIdentity({ reason: 'Sign in to INTERNSHIP HUNTING', title: 'Biometric Login' });
           } else {
-            await new Promise((r) => setTimeout(r, 900));
+            await new Promise((r) => setTimeout(r, 1500));
           }
           setBioState('verifying', 'VERIFYING...', 'Matching biometric identity');
-          await new Promise((r) => setTimeout(r, 650));
+          await new Promise((r) => setTimeout(r, 1500));
           setBioState('granted', 'ACCESS GRANTED', 'Welcome back!');
           await new Promise((r) => setTimeout(r, 700));
           bioScanModal.hidden = true;
