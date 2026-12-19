@@ -1,0 +1,354 @@
+/* ============ ABOUT SECTION: 4 Tall Vertical Glow Cards ============ */
+.about-section {
+  position: relative;
+  min-height: 100dvh;
+  padding-block: clamp(56px, 8vh, 96px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(ellipse 75% 65% at 50% 40%, rgba(40, 41, 46, 0.35) 0%, rgba(14, 15, 19, 0.72) 100%);
+  z-index: 5;
+}
+
+.about-header {
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.about-eyebrow {
+  font-size: clamp(0.84rem, 0.78rem + 0.25vw, 1.02rem);
+  letter-spacing: 0.09em;
+  color: var(--accent-silver);
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.about-heading {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+/* 4 Tall Vertical Cards Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+  align-items: stretch;
+}
+
+@media (max-width: 1180px) {
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ab-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  padding: 24px 20px 20px;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 6%, var(--glow) 0%, transparent 56%),
+    linear-gradient(165deg, rgba(24, 25, 30, 0.94) 0%, rgba(14, 15, 19, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+  transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+
+.ab-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ab-card.glow-teal   { --glow: rgba(20, 184, 166, 0.34); --accent: #2dd4bf; }
+.ab-card.glow-amber  { --glow: rgba(245, 158, 11, 0.32); --accent: #fbbf24; }
+.ab-card.glow-blue   { --glow: rgba(59, 130, 246, 0.34); --accent: #60a5fa; }
+.ab-card.glow-rose   { --glow: rgba(244, 63, 94, 0.32);  --accent: #fb7185; }
+
+.ab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.ab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.ab-title {
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f8f9fa;
+  margin-bottom: 4px;
+}
+
+.ab-sub {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+
+.ab-bar {
+  height: 3px;
+  width: 100%;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.ab-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+/* Organized Icon List */
+.ab-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ab-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.9rem;
+  color: #e4e6ec;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.ab-item:active {
+  transform: scale(0.97);
+}
+
+.ab-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateX(2px);
+}
+
+.ab-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ab-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ab-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.ab-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f5f7;
+  font-weight: 700;
+}
+
+/* About Item Detail Modal (Work-page style) */
+.ab-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms var(--ease-out), visibility 220ms;
+}
+.ab-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+.ab-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 12, 0.72);
+  backdrop-filter: blur(8px);
+}
+.ab-modal-card {
+  position: relative;
+  width: min(500px, 100%);
+  padding: 28px 26px 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 56%),
+    linear-gradient(165deg, rgba(24, 25, 30, 0.98) 0%, rgba(12, 13, 16, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+  transform: translateY(10px) scale(0.96);
+  transition: transform 240ms var(--ease-out);
+}
+.ab-modal.open .ab-modal-card {
+  transform: translateY(0) scale(1);
+}
+.ab-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+.ab-modal-close:hover { background: rgba(255, 255, 255, 0.16); }
+.ab-modal-close:active { transform: scale(0.97); }
+.ab-m-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.ab-m-cat i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.ab-m-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  color: #f8f9fa;
+  margin-bottom: 6px;
+}
+.ab-m-meta {
+  font-size: 0.88rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.ab-m-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+.ab-m-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.ab-m-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+.ab-m-btn:hover { border-color: rgba(255, 255, 255, 0.55); }
+.ab-m-btn:active { transform: scale(0.97); }
+
+/* Hover Tooltip for About Me Items (no click needed) */
+.ab-tip {
+  position: fixed;
+  z-index: 450;
+  pointer-events: none;
+  width: 280px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(14, 15, 19, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.ab-tip.on {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.ab-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+.ab-tip-head i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  flex-shrink: 0;
+}
+.ab-tip-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.ab-tip-desc {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}

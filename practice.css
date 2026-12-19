@@ -1,0 +1,133 @@
+/* ============ PRACTICE WEBSITE DESIGNS — WIDE 3D VIDEO CARD CAROUSEL (100dvh) ============ */
+.practice-section {
+  position: relative;
+  height: 100dvh;
+  min-height: 640px;
+  padding-block: clamp(20px, 3vh, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(40, 41, 48, 0.34) 0%, rgba(12, 13, 16, 0.8) 100%);
+  z-index: 5;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pr-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.pr-eyebrow {
+  font-size: clamp(0.84rem, 0.78rem + 0.25vw, 1.02rem);
+  letter-spacing: 0.09em;
+  color: var(--accent-silver);
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.pr-heading {
+  font-size: clamp(1.8rem, 1.3rem + 2.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.pr-counter {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* Wide 3D Card Carousel Stage */
+.pr-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  perspective: 1600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.pr-stage.dragging {
+  cursor: grabbing;
+}
+
+.pr-card {
+  position: absolute;
+  width: min(64vw, 860px);
+  max-height: 58vh;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d0e12;
+  border: 0;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 440ms var(--ease-out), opacity 440ms var(--ease-out), filter 440ms var(--ease-out), box-shadow 440ms var(--ease-out);
+  cursor: pointer;
+}
+
+.pr-card.is-active {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 50px rgba(255, 255, 255, 0.12),
+    0 32px 68px rgba(0, 0, 0, 0.72);
+}
+
+.pr-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  background: #0d0e12;
+}
+
+/* Footer Controls */
+.pr-footer {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pr-title {
+  font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.55rem);
+  font-weight: 700;
+  color: #f8f9fa;
+}
+
+.pr-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pr-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 767px) {
+  .pr-card {
+    width: 88vw;
+    max-height: 46vh;
+    border-radius: 14px;
+  }
+}
