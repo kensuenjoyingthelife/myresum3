@@ -304,35 +304,42 @@
   addEventListener('scroll', sync, { passive: true });
 })();
 
-// 7. Myka Circular Progress Skills (12 skills, 3x4)
+// 7. Myka Compact Sweeping Progress Skills (6/page on mobile, all 12 in 2x6 on desktop)
 (function () {
   const g = document.getElementById('mykaSkillsGrid');
   if (!g) return;
   const items = [
-    ['Communication Skills', 96, 'Personal', '#FF3B6B'],
-    ['Problem-Solving', 86, 'Professional', '#FB923C'],
-    ['Adaptability and Flexibility', 96, 'Personal', '#4ADE80'],
-    ['Microsoft Office Proficiency', 92, 'Technical', '#38BDF8'],
-    ['Critical Thinking', 84, 'Professional', '#A78BFA'],
-    ['Willingness to Learn', 96, 'Personal', '#FACC15'],
-    ['Time Management', 90, 'Professional', '#F472B6'],
-    ['Basic Computer Literacy', 90, 'Technical', '#34D399'],
-    ['Teamwork and Collaboration', 96, 'Personal', '#FF3B6B'],
-    ['Initiative and Self-Motivation', 96, 'Personal', '#4ADE80'],
-    ['Attention to Detail', 90, 'Professional', '#60A5FA'],
-    ['Fast Learning Ability', 94, 'Personal', '#FACC15']
+    ['Communication Skills', 96], ['Problem-Solving', 86],
+    ['Adaptability and Flexibility', 96], ['Microsoft Office Proficiency', 92],
+    ['Critical Thinking', 84], ['Willingness to Learn', 96],
+    ['Time Management', 90], ['Basic Computer Literacy', 90],
+    ['Teamwork and Collaboration', 96], ['Initiative and Self-Motivation', 96],
+    ['Attention to Detail', 90], ['Fast Learning Ability', 94]
   ];
-  const C = 2 * Math.PI * 28;
-  g.innerHTML = items.map((s) =>
-    `<article class="skl-card" data-pct="${s[1]}" style="--sc:${s[3]}"><div class="skl-ring"><svg viewBox="0 0 64 64"><circle class="skl-bg" cx="32" cy="32" r="28"/><circle class="skl-fg" cx="32" cy="32" r="28" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><span class="skl-pct">0%</span></div><div class="skl-info"><h3>${s[0]}</h3><small>${s[2]} Skill</small></div></article>`
+  const per = 6, pages = [];
+  for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
+  g.innerHTML = pages.map((pg) =>
+    '<div class="msk-page">' + pg.map((s) =>
+      `<article class="mtx-card" style="--tw:${s[1]}%"><div class="mtx-top"><h3>${s[0]}</h3><span>${s[1]}%</span></div><div class="mtx-track"><div class="mtx-fill" data-w="${s[1]}"></div></div></article>`
+    ).join('') + '</div>'
   ).join('');
-  function anim(card) {
-    const target = +card.dataset.pct, fg = card.querySelector('.skl-fg'), txt = card.querySelector('.skl-pct');
-    fg.style.strokeDashoffset = (C * (1 - target / 100)).toFixed(1);
-    const t0 = performance.now();
-    function step(now) { const p = Math.min(1, (now - t0) / 950); txt.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%'; if (p < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
+  const pgEls = Array.from(g.querySelectorAll('.msk-page'));
+  let cur = 0;
+  const nav = document.createElement('div');
+  nav.className = 'mtx-nav';
+  nav.innerHTML = '<button type="button" id="mskPrev">&lt; Prev</button><span class="mtx-info" id="mskInfo"></span><button type="button" id="mskNext">Next &gt;</button>';
+  g.parentNode.appendChild(nav);
+  const info = nav.querySelector('#mskInfo');
+  function show(n) {
+    cur = (n + pgEls.length) % pgEls.length;
+    pgEls.forEach((el, idx) => {
+      const on = idx === cur;
+      el.classList.toggle('active', on);
+      el.querySelectorAll('.mtx-fill').forEach((f) => { f.style.width = on ? f.dataset.w + '%' : '0%'; });
+    });
+    info.textContent = `${cur + 1} / ${pgEls.length}`;
   }
-  const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { anim(e.target); io.unobserve(e.target); } }); }, { threshold: 0.15 });
-  g.querySelectorAll('.skl-card').forEach((c) => io.observe(c));
+  nav.querySelector('#mskPrev').addEventListener('click', () => show(cur - 1));
+  nav.querySelector('#mskNext').addEventListener('click', () => show(cur + 1));
+  show(0);
 })();

@@ -672,3 +672,39 @@ html,body{overflow-x:clip}
 }
 @keyframes mBorderSpin{to{--m-angle:360deg}}
 @media(prefers-reduced-motion:reduce){.c-form{animation:none!important}}
+
+/* Myka Personal Skills: Khent's compact thin sweeping progress bars (2 cols desktop, 6/page mobile) */
+#mykaSkillsGrid{display:grid!important;grid-template-columns:1fr!important;position:relative!important}
+.msk-page{grid-area:1 / 1;display:grid;gap:12px;opacity:0;pointer-events:none;transform:translateX(24px) scale(.97);transition:opacity 260ms var(--ease),transform 260ms var(--ease)}
+.msk-page.active{opacity:1;pointer-events:auto;transform:translateX(0) scale(1);z-index:2}
+.mtx-card{padding:14px 18px;border-radius:12px;background:rgba(12,16,26,.82);border:1px solid var(--border);display:grid;gap:8px}
+.mtx-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mtx-top h3{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;font-weight:600;color:#f8fafc}
+.mtx-top span{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
+.mtx-track{height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.mtx-fill{position:relative;height:100%;width:0;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#3f3f46 0%,#e4e4e7 35%,#52525b 70%,#3f3f46 100%);background-size:200% 100%;animation:mRgbFlow 2.6s linear infinite;transition:width 650ms var(--ease)}
+.mtx-fill::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:42%;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.9) 50%,transparent 100%);animation:mBeam 2.2s linear infinite}
+@keyframes mRgbFlow{0%{background-position:200% 50%}100%{background-position:0% 50%}}
+@keyframes mBeam{0%{left:-45%}100%{left:110%}}
+.mtx-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.mtx-nav button{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#0c0f18;color:#f8fafc;border:1px solid rgba(255,255,255,.32);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mtx-nav button:active{transform:scale(.97)}
+.mtx-info{font-size:13px;color:var(--muted);min-width:48px;text-align:center}
+@media(min-width:761px){
+  #mykaSkillsGrid{grid-template-columns:repeat(2,1fr)!important;gap:14px 20px!important}
+  .msk-page{display:contents!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+  .msk-page .mtx-fill{width:var(--tw)!important}
+  .mtx-nav{display:none!important}
+}
+
+/* Mobile-only lighter & smaller text for School Journey & Work Experience */
+@media(max-width:760px){
+  #skills .skill-card{padding:14px!important;gap:12px!important}
+  #skills .skill-card h3{font-size:1.05rem!important;margin-bottom:2px!important}
+  #skills .skill-card p{font-size:0.88rem!important;line-height:1.4!important}
+  #skills .ico,#experience .ico{width:38px!important;height:38px!important}
+  #skills .ico svg,#experience .ico svg{width:18px!important;height:18px!important}
+  #experience .exp-card{padding-block:16px!important;padding-inline:6px!important;gap:10px!important}
+  #experience .exp-card h3{font-size:1.15rem!important}
+  #experience .exp-card p{font-size:0.9rem!important;line-height:1.45!important}
+}
