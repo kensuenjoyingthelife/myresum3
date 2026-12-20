@@ -17,6 +17,7 @@
   const N = VIDEOS.length;
   const pad = (n) => String(n).padStart(2, '0');
   let active = 0;
+  let inView = false;
 
   const cards = VIDEOS.map((item, i) => {
     const el = document.createElement('div');
@@ -70,8 +71,8 @@
       el.style.pointerEvents = visible ? 'auto' : 'none';
       el.style.filter = d === 0 ? 'none' : `brightness(${Math.max(0.45, 0.72 - abs * 0.12)})`;
 
-      // Autoplay only active center video; pause side cards to keep 60fps
-      if (d === 0) {
+      // Autoplay only active center video when section is in view; pause otherwise
+      if (d === 0 && inView) {
         vid.play().catch(() => {});
       } else {
         vid.pause();
@@ -112,5 +113,21 @@
   });
 
   window.addEventListener('resize', render);
+
+  // Autoplay when Practice section scrolls into view; auto-pause when leaving
+  const sec = stage.closest('section') || stage;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some((en) => en.isIntersecting);
+      cards.forEach(({ vid }, i) => {
+        if (inView && i === active) vid.play().catch(() => {});
+        else vid.pause();
+      });
+    }, { threshold: 0.25 });
+    io.observe(sec);
+  } else {
+    inView = true;
+  }
+
   render();
 })();
