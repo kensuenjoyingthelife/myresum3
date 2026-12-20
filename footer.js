@@ -69,29 +69,33 @@
 })();
 
 
-/* ---- Contact form -> Gmail compose, prefilled ---- */
+/* ---- Contact form -> Direct to Mobile App (Supabase + ntfy push, no Gmail compose) ---- */
 (function(){
   var f=document.getElementById('ftForm');if(!f)return;
-  var TO='khentandreitenchavezwork@gmail.com',err=document.getElementById('ftErr');
+  var err=document.getElementById('ftErr');
+  var SB_KEY='sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1';
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var co=(f.company?f.company.value.trim():''),em=f.email.value.trim(),fb=(f.facebook?f.facebook.value.trim():''),msg=f.message.value.trim();if(fb)msg='Facebook: '+fb+'\n\n'+msg;if(!co){err.textContent='Please enter your company name.';f.company.focus();return}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Please enter a valid email.';f.email.focus();return}
-    if(!msg){err.textContent='Please write a message.';f.message.focus();return}
-    err.textContent='';
-    var su='Internship Inquiry from '+co,body='Company: '+co+'\nFrom: '+em+'\n\n'+msg;
-    var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
-    var btn=f.querySelector('.ft-send'),lab=btn.lastChild;btn.disabled=true;var prev=lab.textContent;lab.textContent='Sending...';
-    function fallback(){var w=window.open(url,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href='mailto:'+TO+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body)}
-    fetch('https://ntfy.sh/ojt-khent-9x4k26',{method:'POST',headers:{Title:'New OJT Inquiry (Khent)',Priority:'high'},body:'Company: '+co+'\nEmail: '+em+'\n\n'+msg}).catch(function(){});fetch('https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_inquiries',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1',Authorization:'Bearer sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1',Prefer:'return=minimal'},body:JSON.stringify({recipient:'khent',company:co,email:em,message:msg})}).catch(function(){});try{var iq=JSON.parse(localStorage.getItem('ojt_inquiries')||'[]');iq.unshift({id:Date.now(),to:'khent',company:co,email:em,message:msg,at:new Date().toISOString(),read:false});localStorage.setItem('ojt_inquiries',JSON.stringify(iq))}catch(x){}if(window.Notification&&Notification.permission==='granted'){new Notification('New Internship Inquiry',{body:co+' ('+em+')'})}fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({company:co,name:co,email:em,message:msg,_subject:su,_replyto:em,_captcha:'false',_template:'table'})})
-    .then(function(r){return r.json()}).then(function(d){
-      if(d.success==='true'||d.success===true){f.reset();err.style.color='#86efac';err.textContent='I’ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.'}
-      else{console.warn('FormSubmit:',d.message);throw 0}
-    }).catch(function(){err.style.color='#fca5a5';err.textContent='Could not send directly. Opening Gmail instead...';fallback()})
-    .finally(function(){btn.disabled=false;lab.textContent=prev});
+    var co=f.company?f.company.value.trim():'',em=f.email.value.trim(),fb=f.facebook?f.facebook.value.trim():'',rawMsg=f.message.value.trim();
+    if(!co){err.style.color='#fca5a5';err.textContent='Please enter your company name.';f.company.focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.style.color='#fca5a5';err.textContent='Please enter a valid email.';f.email.focus();return}
+    if(!rawMsg){err.style.color='#fca5a5';err.textContent='Please write a message.';f.message.focus();return}
+    var msg=fb?'Facebook: '+fb+'\n\n'+rawMsg:rawMsg;
+    var btn=f.querySelector('.ft-send'),lab=btn.lastChild;btn.disabled=true;var prev=lab.textContent;lab.textContent='Sending...';err.textContent='';
+    fetch('https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_inquiries',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},
+      body:JSON.stringify({recipient:'khent',company:co,email:em,message:msg})
+    }).then(function(r){
+      if(!r.ok)throw 0;
+      fetch('https://ntfy.sh/ojt-khent-9x4k26',{method:'POST',headers:{Title:'New OJT Inquiry (Khent)',Priority:'high'},body:'Company: '+co+'\nEmail: '+em+'\n\n'+msg}).catch(function(){});
+      f.reset();err.style.color='#86efac';
+      err.textContent='I\u2019ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.';
+    }).catch(function(){
+      err.style.color='#fca5a5';err.textContent='Unable to send right now. Please check your internet connection and try again.';
+    }).finally(function(){btn.disabled=false;lab.textContent=prev});
   });
 })();
-
 /* ---- Yes/No confirmation before opening contact links ---- */
 (function(){
   var back=document.getElementById('cdBack'),txt=document.getElementById('cdText'),yes=document.getElementById('cdYes'),no=document.getElementById('cdNo'),pending=null,last=null;

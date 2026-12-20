@@ -86,69 +86,41 @@
     card.addEventListener('pointercancel', release);
   }
 
-  // 3. Contact form -> FormSubmit with Gmail fallback
+  // 3. Contact form -> Direct to Mobile App (Supabase + ntfy push, no Gmail compose)
   const form = document.getElementById('mykaForm');
   const status = document.getElementById('mStatus');
-  const TO = 'cabertomykaangeline@gmail.com';
   if (form && status) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const company = (form.company ? form.company.value.trim() : '');
+      const company = form.company ? form.company.value.trim() : '';
       const email = form.email.value.trim();
-      const message = form.message.value.trim();
-      if (!company) { status.textContent = 'Please enter your company name.'; form.company.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please enter a valid email.'; form.email.focus(); return; }
-      if (!message) { status.textContent = 'Please write a message.'; form.message.focus(); return; }
-
-      try {
-        const iq = JSON.parse(localStorage.getItem('ojt_inquiries') || '[]');
-        iq.unshift({ id: Date.now(), to: 'myka', company, email, message, at: new Date().toISOString(), read: false });
-        localStorage.setItem('ojt_inquiries', JSON.stringify(iq));
-      } catch {}
-      if (window.Notification && Notification.permission === 'granted') {
-        new Notification('New Internship Inquiry (Myka)', { body: `${company} (${email})` });
-      }
-
+      const fb = form.facebook ? form.facebook.value.trim() : '';
+      const rawMsg = form.message.value.trim();
+      if (!company) { status.style.color = '#FDA4AF'; status.textContent = 'Please enter your company name.'; form.company.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.style.color = '#FDA4AF'; status.textContent = 'Please enter a valid email.'; form.email.focus(); return; }
+      if (!rawMsg) { status.style.color = '#FDA4AF'; status.textContent = 'Please write a message.'; form.message.focus(); return; }
+      const message = fb ? `Facebook: ${fb}\n\n${rawMsg}` : rawMsg;
       const btn = form.querySelector('button[type="submit"]');
       const label = btn.querySelector('span');
       const prev = label.textContent;
-      btn.disabled = true;
-      label.textContent = 'Sending...';
-      status.textContent = '';
-
-      const su = `Internship Inquiry from ${company}`;
-      const body = `Company: ${company}\nFrom: ${email}\n\n${message}`;
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TO)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-
-      fetch(`https://formsubmit.co/ajax/${TO}`, {
+      btn.disabled = true; label.textContent = 'Sending...'; status.textContent = '';
+      const SB_KEY = 'sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1';
+      fetch('https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_inquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ company, name: company, email, message, _subject: su, _replyto: email, _captcha: 'false', _template: 'table' })
-      })
-        .then((r) => r.json())
-        .then((d) => {
-          if (d.success === 'true' || d.success === true) {
-            form.reset();
-            status.style.color = '#86EFAC';
-            status.textContent = 'I’ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.';
-          } else {
-            throw new Error(d.message || 'Failed');
-          }
-        })
-        .catch(() => {
-          status.style.color = '#FDA4AF';
-          status.textContent = 'Opening Gmail compose...';
-          const w = window.open(gmailUrl, '_blank');
-          if (w) { try { w.opener = null; } catch {} }
-          else location.href = `mailto:${TO}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-        })
-        .finally(() => {
-          btn.disabled = false;
-          label.textContent = prev;
-        });
+        headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Prefer: 'return=minimal' },
+        body: JSON.stringify({ recipient: 'myka', company, email, message })
+      }).then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        fetch('https://ntfy.sh/ojt-myka-7m2p26', { method: 'POST', headers: { Title: 'New OJT Inquiry (Myka)', Priority: 'high' }, body: `Company: ${company}\nEmail: ${email}\n\n${message}` }).catch(() => {});
+        form.reset();
+        status.style.color = '#86EFAC';
+        status.textContent = 'I\u2019ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.';
+      }).catch(() => {
+        status.style.color = '#FDA4AF';
+        status.textContent = 'Unable to send right now. Please check your internet connection and try again.';
+      }).finally(() => { btn.disabled = false; label.textContent = prev; });
     });
   }
-
   // 4. Confirmation & QR Code Dialog Modal for Contact Links
   const back = document.getElementById('cdBack');
   if (back) {
