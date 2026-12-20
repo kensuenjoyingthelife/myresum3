@@ -712,6 +712,9 @@ html,body{overflow-x:clip}
 /* Instant Next/Prev switch (no slide/fade transition; keep progress bar animation) */
 .msk-page{transition:none!important;transform:none!important}
 
-/* Zoom in/out stability: consistent proportional layout at any browser zoom */
+/* Zoom in/out stability + full 100dvh per section on desktop */
 html,body{overflow-x:clip}
 section,.hero,.sec{height:auto!important;overflow-x:clip}
+@media(min-width:861px){
+  section,.hero,.sec{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center}
+}

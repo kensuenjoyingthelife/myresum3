@@ -653,8 +653,8 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 
 /* Zoom in/out stability + full 100dvh per section on desktop */
 html,body{overflow-x:clip}
-.hero,.about-section,.skl-sec,.gfx-sec,.pr-sec,.ft{height:auto!important;overflow-x:clip}
+section,footer.ft{height:auto!important;overflow-x:clip}
 @media(min-width:861px){
-  .hero,.about-section,.skl-sec,.gfx-sec,.pr-sec,.ft{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center}
+  section,footer.ft{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center}
 }
 .ft-inner{width:100%;margin-inline:auto}
