@@ -81,7 +81,7 @@
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.style.color='#fca5a5';err.textContent='Please enter a valid email.';f.email.focus();return}
     if(!rawMsg){err.style.color='#fca5a5';err.textContent='Please write a message.';f.message.focus();return}
     var msg=fb?'Facebook: '+fb+'\n\n'+rawMsg:rawMsg;
-    var btn=f.querySelector('.ft-send'),lab=btn.lastChild;btn.disabled=true;var prev=lab.textContent;lab.textContent='Sending...';err.textContent='';
+    var btn=f.querySelector('.ft-send'),lab=btn.lastChild;btn.disabled=true;var prev=lab.textContent;lab.textContent='Processing...';err.textContent='';
     fetch('https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_inquiries',{
       method:'POST',
       headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},
@@ -90,7 +90,7 @@
       if(!r.ok)throw 0;
       fetch('https://ntfy.sh/ojt-khent-9x4k26',{method:'POST',headers:{Title:'New OJT Inquiry (Khent)',Priority:'high'},body:'Company: '+co+'\nEmail: '+em+'\n\n'+msg}).catch(function(){});
       f.reset();err.textContent='';
-      if(window.launchInquiryPlane)window.launchInquiryPlane(f,{theme:'khent'});
+      if(window.launchInquiryPlane)window.launchInquiryPlane(f,{theme:'khent',company:co,email:em,body:rawMsg});
     }).catch(function(){
       err.style.color='#fca5a5';err.textContent='Unable to send right now. Please check your internet connection and try again.';
     }).finally(function(){btn.disabled=false;lab.textContent=prev});

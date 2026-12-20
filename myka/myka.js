@@ -103,7 +103,7 @@
       const btn = form.querySelector('button[type="submit"]');
       const label = btn.querySelector('span');
       const prev = label.textContent;
-      btn.disabled = true; label.textContent = 'Sending...'; status.textContent = '';
+      btn.disabled = true; label.textContent = 'Processing...'; status.textContent = '';
       const SB_KEY = 'sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1';
       fetch('https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_inquiries', {
         method: 'POST',
@@ -114,7 +114,7 @@
         fetch('https://ntfy.sh/ojt-myka-7m2p26', { method: 'POST', headers: { Title: 'New OJT Inquiry (Myka)', Priority: 'high' }, body: `Company: ${company}\nEmail: ${email}\n\n${message}` }).catch(() => {});
         form.reset();
         status.textContent = '';
-        if (window.launchInquiryPlane) window.launchInquiryPlane(form, { theme: 'myka' });
+        if (window.launchInquiryPlane) window.launchInquiryPlane(form, { theme: 'myka', company, email, body: rawMsg });
       }).catch(() => {
         status.style.color = '#FDA4AF';
         status.textContent = 'Unable to send right now. Please check your internet connection and try again.';
