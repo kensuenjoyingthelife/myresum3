@@ -130,7 +130,7 @@
           if (d.success === 'true' || d.success === true) {
             form.reset();
             status.style.color = '#86EFAC';
-            status.textContent = 'Message sent. Thank you for reaching out!';
+            status.textContent = 'I’ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.';
           } else {
             throw new Error(d.message || 'Failed');
           }

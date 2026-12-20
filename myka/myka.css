@@ -708,3 +708,6 @@ html,body{overflow-x:clip}
   #experience .exp-card h3{font-size:1.15rem!important}
   #experience .exp-card p{font-size:0.9rem!important;line-height:1.45!important}
 }
+
+/* Instant Next/Prev switch (no slide/fade transition; keep progress bar animation) */
+.msk-page{transition:none!important;transform:none!important}
