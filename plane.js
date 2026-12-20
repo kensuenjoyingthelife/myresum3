@@ -360,7 +360,8 @@
     gl.linkProgram(pg);
     gl.useProgram(pg);
 
-    var W = rect.width, H = rect.height;
+    var W = Math.min(260, Math.max(190, rect.width * 0.62));
+    var H = Math.round(W * 1.32);
     var P = buildPlane(W, H);
     var pos = new Float32Array(P.count * 3);
     var pb = gl.createBuffer(), ub = gl.createBuffer(), ib = gl.createBuffer();
@@ -425,18 +426,18 @@
 
       var tl = ease(span(T.tilt, s));
       var ln = span(T.launch, s);
-      var zOut = ease(clamp01(s / 0.55));
-      var pitch = (-58 * Math.PI) / 180 * tl;
-      var yaw = (-38 * Math.PI) / 180 * tl;
-      var roll = Math.sin(s * 7) * 0.16 * ln * (1 - ln) * 4 - (6 * Math.PI) / 180 * tl;
-      var k = 1 - 0.52 * zOut - 0.10 * tl;
+      var zOut = ease(clamp01(s / 0.45));
+      var pitch = (-44 * Math.PI) / 180 * tl;
+      var yaw = (-32 * Math.PI) / 180 * tl;
+      var roll = (18 * Math.PI) / 180 * tl + Math.sin(s * 6) * 0.14 * ln * (1 - ln) * 4;
+      var k = 1.0 - 0.12 * tl;
       var lift = 0;
       var dist = ln < 0.14
-        ? -40 * Math.sin((ln / 0.14) * Math.PI * 0.5)
-        : -40 + Math.pow((ln - 0.14) / 0.86, 2.2) * Math.max(vw, vh) * 2.4;
+        ? -36 * Math.sin((ln / 0.14) * Math.PI * 0.5)
+        : -36 + Math.pow((ln - 0.14) / 0.86, 2.15) * Math.max(vw, vh) * 2.4;
       var rot = mul(rz(yaw), mul(rx(pitch), ry(roll)));
       var dir = xf(rot, [0, 1, 0]);
-      var targetY = -vh * 0.08;
+      var targetY = -vh * 0.06;
       var bx = cx0 * (1 - zOut);
       var by = cy0 * (1 - zOut) + targetY * zOut;
       var base = tr(bx + dir[0] * dist, by + dir[1] * dist, dir[2] * dist);
