@@ -634,10 +634,11 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 /* Instant Next/Prev switch (no slide/fade transition; keep progress bar animation) */
 .skl-page,.about-section .ab-card{transition:none!important;transform:none!important}
 
-/* Desktop INTERN OPPORTUNITY card — readable fluid typography that fits any screen */
+/* Desktop INTERN OPPORTUNITY card — wide separation between left info & right card */
 @media(min-width:861px){
-  .ft-inner{padding-top:clamp(32px,4.5vh,56px)!important;padding-bottom:clamp(40px,5.5vh,68px)!important;max-width:min(1340px,94vw)!important}
-  .ft-split{grid-template-columns:1fr 1.2fr!important;gap:clamp(28px,3.5vw,52px)!important;align-items:center!important}
+  .ft-inner{padding-top:clamp(32px,4.5vh,56px)!important;padding-bottom:clamp(40px,5.5vh,68px)!important;max-width:min(1440px,94vw)!important}
+  .ft-split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:clamp(60px,7.5vw,120px)!important;align-items:center!important}
+  .ft-title{font-size:clamp(28px,3.2vw,46px)!important;white-space:nowrap}
   .ft-form{padding:clamp(22px,2.4vw,32px) clamp(24px,2.6vw,34px)!important;gap:0!important;max-width:none!important;width:100%!important;justify-self:stretch!important}
   .ft-form-title{font-size:clamp(22px,2vw,28px)!important;margin-bottom:6px!important}
   .ft-form .ft-sub,.ft-form p:first-of-type{font-size:clamp(13.5px,1.05vw,15.5px)!important;margin-bottom:16px!important;line-height:1.45!important;color:#e2e4ea!important}
@@ -653,4 +654,4 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 /* Zoom in/out stability: consistent proportional layout at any browser zoom */
 html,body{overflow-x:clip}
 .hero,.about-section,.skl-sec,.gfx-sec,.pr-sec,.ft{height:auto!important;overflow-x:clip}
-.ft-inner{width:100%;max-width:1200px;margin-inline:auto}
+.ft-inner{width:100%;margin-inline:auto}
