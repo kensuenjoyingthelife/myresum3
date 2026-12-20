@@ -653,3 +653,22 @@ html,body{overflow-x:clip}
 .c-form h3,.c-form label{color:#ffffff!important}
 .c-form input,.c-form textarea{border:1.5px solid #ffffff!important;color:#ffffff!important}
 .c-form input:focus,.c-form textarea:focus{border-color:#ffffff!important;box-shadow:0 0 0 3px rgba(255,255,255,.22)!important}
+
+/* Animated glowing border beam around Myka INTERN OPPORTUNITY card */
+@property --m-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+.c-form{
+  border:2px solid transparent!important;
+  background:
+    linear-gradient(rgba(10,14,24,.96),rgba(10,14,24,.96)) padding-box,
+    conic-gradient(from var(--m-angle),
+      rgba(255,255,255,.1) 0deg,
+      rgba(255,255,255,.1) 200deg,
+      #c50337 265deg,
+      #ff5a82 315deg,
+      #ffffff 345deg,
+      rgba(255,255,255,.1) 360deg) border-box!important;
+  animation:mBorderSpin 4s linear infinite!important;
+  box-shadow:0 0 28px rgba(197,3,55,.22)!important;
+}
+@keyframes mBorderSpin{to{--m-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.c-form{animation:none!important}}
