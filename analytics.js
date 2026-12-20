@@ -1,5 +1,10 @@
 /* Live Supabase Visitor Analytics (device, referrer, farthest section, link clicks) */
 (function () {
+  if (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) || location.protocol === 'file:') return;
+  try {
+    if (/[?&]me=1\b/.test(location.search)) localStorage.setItem('ojt_ignore_me', '1');
+    if (localStorage.getItem('ojt_ignore_me') === '1') return;
+  } catch (e) {}
   var SB_URL = 'https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_visitors';
   var SB_KEY = 'sb_publishable_Nm19C97K3dlalDZZwSePQQ_O5hpMvN1';
   var site = location.pathname.indexOf('/myka') !== -1 ? 'myka' : 'khent';
