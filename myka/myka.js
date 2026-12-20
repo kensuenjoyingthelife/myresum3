@@ -113,8 +113,8 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         fetch('https://ntfy.sh/ojt-myka-7m2p26', { method: 'POST', headers: { Title: 'New OJT Inquiry (Myka)', Priority: 'high' }, body: `Company: ${company}\nEmail: ${email}\n\n${message}` }).catch(() => {});
         form.reset();
-        status.style.color = '#86EFAC';
-        status.textContent = 'I\u2019ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.';
+        status.textContent = '';
+        if (window.launchInquiryPlane) window.launchInquiryPlane(form, { theme: 'myka' });
       }).catch(() => {
         status.style.color = '#FDA4AF';
         status.textContent = 'Unable to send right now. Please check your internet connection and try again.';

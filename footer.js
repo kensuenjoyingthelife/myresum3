@@ -89,8 +89,8 @@
     }).then(function(r){
       if(!r.ok)throw 0;
       fetch('https://ntfy.sh/ojt-khent-9x4k26',{method:'POST',headers:{Title:'New OJT Inquiry (Khent)',Priority:'high'},body:'Company: '+co+'\nEmail: '+em+'\n\n'+msg}).catch(function(){});
-      f.reset();err.style.color='#86efac';
-      err.textContent='I\u2019ve already sent my inquiry to your inbox. Thank you so much for the internship opportunity! I truly appreciate your consideration, and I would be grateful for the chance to learn, gain valuable experience, and contribute to your team.';
+      f.reset();err.textContent='';
+      if(window.launchInquiryPlane)window.launchInquiryPlane(f,{theme:'khent'});
     }).catch(function(){
       err.style.color='#fca5a5';err.textContent='Unable to send right now. Please check your internet connection and try again.';
     }).finally(function(){btn.disabled=false;lab.textContent=prev});
