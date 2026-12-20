@@ -651,13 +651,13 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   .ft-form .ft-note{font-size:clamp(12.5px,0.95vw,14px)!important;line-height:1.45!important;margin:0!important;color:#cbd5e1!important}
 }
 
-/* Zoom in/out stability + full 100dvh per section on desktop (keep tech-marquee attached to Hero) */
+/* Zoom in/out stability + full 100dvh per section on desktop (preserve original Hero grid + tuck tech-marquee) */
 html,body{overflow-x:clip}
-section,footer.ft{height:auto!important;overflow-x:clip}
+section:not(.hero),footer.ft{height:auto!important;overflow-x:clip}
 @media(min-width:861px){
   html{scroll-snap-type:y proximity;scroll-behavior:smooth}
   section:not(.tech-marquee-wrap):not(.hero),footer.ft{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
-  .hero{min-height:calc(100dvh - 148px)!important;scroll-snap-align:start}
-  .tech-marquee-wrap{min-height:0!important;padding-top:6px!important;padding-bottom:18px!important;margin-top:0!important;scroll-snap-align:none!important}
+  .hero{scroll-snap-align:start}
+  .tech-marquee-wrap{min-height:0!important;padding-top:4px!important;padding-bottom:16px!important;margin-top:-12px!important;scroll-snap-align:none!important}
 }
 .ft-inner{width:100%;margin-inline:auto}
