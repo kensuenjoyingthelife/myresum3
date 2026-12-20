@@ -651,7 +651,10 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
   .ft-form .ft-note{font-size:clamp(12.5px,0.95vw,14px)!important;line-height:1.45!important;margin:0!important;color:#cbd5e1!important}
 }
 
-/* Zoom in/out stability: consistent proportional layout at any browser zoom */
+/* Zoom in/out stability + full 100dvh per section on desktop */
 html,body{overflow-x:clip}
 .hero,.about-section,.skl-sec,.gfx-sec,.pr-sec,.ft{height:auto!important;overflow-x:clip}
+@media(min-width:861px){
+  .hero,.about-section,.skl-sec,.gfx-sec,.pr-sec,.ft{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center}
+}
 .ft-inner{width:100%;margin-inline:auto}
