@@ -655,6 +655,7 @@ html{scroll-behavior:smooth}.mn-nav[hidden]{display:none}.mn-link{text-decoratio
 html,body{overflow-x:clip}
 section,footer.ft{height:auto!important;overflow-x:clip}
 @media(min-width:861px){
-  section,footer.ft{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center}
+  html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+  section,footer.ft{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
 }
 .ft-inner{width:100%;margin-inline:auto}

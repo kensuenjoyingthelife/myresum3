@@ -716,5 +716,6 @@ html,body{overflow-x:clip}
 html,body{overflow-x:clip}
 section,.hero,.sec{height:auto!important;overflow-x:clip}
 @media(min-width:861px){
-  section,.hero,.sec{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center}
+  html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+  section,.hero,.sec{min-height:100dvh!important;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
 }
