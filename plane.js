@@ -267,70 +267,61 @@
     };
   }
 
-  /* ---- Render the dark / Crimson Noir inquiry card onto the 3D sheet texture ---- */
+  /* ---- Crisp letter paper texture (matches paper-plane.tsx exactly, with Khent/Myka stamp accent) ---- */
   function drawCardTexture(cv, W, H, dpr, theme, data) {
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     var c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var isMyka = theme === 'myka';
+    var accent = theme === 'myka' ? '#c50337' : '#181a20';
+    var toName = theme === 'myka' ? 'MYKA' : 'KHENT';
 
-    // Card background
-    c.fillStyle = isMyka ? '#0a0e18' : '#0e0f12';
+    c.fillStyle = '#fbf9f4';
     c.fillRect(0, 0, W, H);
-    // Border frame
-    c.strokeStyle = isMyka ? 'rgba(197,3,55,0.7)' : 'rgba(255,255,255,0.28)';
-    c.lineWidth = 2;
-    c.strokeRect(1, 1, W - 2, H - 2);
-
-    var pad = Math.max(18, W * 0.065);
-    var y = pad + 14;
-    // Title
-    c.fillStyle = '#ffffff';
-    c.font = '700 ' + Math.max(14, Math.round(W * 0.048)) + 'px system-ui, -apple-system, sans-serif';
-    c.fillText('INTERN OPPORTUNITY', pad, y);
-    y += 22;
-    c.fillStyle = 'rgba(255,255,255,0.58)';
-    c.font = '400 ' + Math.max(11, Math.round(W * 0.03)) + 'px system-ui, -apple-system, sans-serif';
-    c.fillText('Interested in having me as your intern?', pad, y);
-    y += 26;
-
-    function field(label, val, h) {
-      c.fillStyle = '#ffffff';
-      c.font = '600 10.5px ui-monospace, monospace';
-      c.fillText(label, pad, y);
-      y += 8;
-      c.fillStyle = isMyka ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.03)';
-      c.strokeStyle = 'rgba(255,255,255,0.55)';
-      c.lineWidth = 1;
-      c.fillRect(pad, y, W - pad * 2, h);
-      c.strokeRect(pad, y, W - pad * 2, h);
-      c.fillStyle = 'rgba(255,255,255,0.88)';
-      c.font = '400 12px system-ui, sans-serif';
-      var txt = (val || '').slice(0, 46);
-      c.fillText(txt, pad + 10, y + 20);
-      y += h + 18;
+    var pad = W * 0.09;
+    c.strokeStyle = 'rgba(60,90,160,.15)';
+    c.lineWidth = 1;
+    for (var y = H * 0.3; y < H - pad * 0.8; y += 26) {
+      c.beginPath(); c.moveTo(pad, y); c.lineTo(W - pad, y); c.stroke();
     }
+    // AIR MAIL stamp
+    var sw = W * 0.16, sh = sw * 1.2, sx = W - pad - sw, sy = pad * 0.8;
+    c.fillStyle = '#ffffff'; c.fillRect(sx - 3, sy - 3, sw + 6, sh + 6);
+    c.fillStyle = accent; c.fillRect(sx, sy, sw, sh);
+    c.fillStyle = 'rgba(255,255,255,.94)';
+    c.beginPath();
+    var scx = sx + sw / 2, scy = sy + sh * 0.45, sk = sw * 0.28;
+    c.moveTo(scx - sk, scy + sk * 0.2); c.lineTo(scx + sk, scy - sk * 0.6); c.lineTo(scx - sk * 0.1, scy + sk * 0.7);
+    c.closePath(); c.fill();
+    c.font = '600 ' + Math.max(7, sw * 0.14) + 'px system-ui, sans-serif';
+    c.textAlign = 'center'; c.fillText('AIR MAIL', scx, sy + sh * 0.88);
+    c.textAlign = 'left';
 
-    field('COMPANY NAME', data.company || 'Company', 32);
-    field('YOUR EMAIL', data.email || 'email@company.com', 32);
-    field('MESSAGE', data.message || 'Internship inquiry...', Math.max(54, H - y - 72));
+    c.fillStyle = 'rgba(30,30,40,.48)';
+    c.font = '500 ' + Math.max(9, W * 0.032) + 'px ui-monospace, monospace';
+    c.fillText('TO · ' + toName, pad, pad * 1.15);
+    c.fillText('INTERN OPPORTUNITY', pad, pad * 1.15 + W * 0.055);
 
-    // Send button strip
-    var btnY = Math.min(H - pad - 34, y);
-    c.fillStyle = isMyka ? '#c50337' : '#ffffff';
-    c.fillRect(pad, btnY, W - pad * 2, 34);
-    c.fillStyle = isMyka ? '#ffffff' : '#0e0f12';
-    c.font = '600 12.5px system-ui, sans-serif';
-    c.textAlign = 'center';
-    c.fillText('SENDING INQUIRY...', W / 2, btnY + 21);
+    c.fillStyle = '#1d2433';
+    c.font = '600 ' + Math.max(15, W * 0.072) + 'px "Segoe Print", cursive, sans-serif';
+    c.fillText('Dear ' + (theme === 'myka' ? 'Myka' : 'Khent') + ',', pad, H * 0.3 - 6);
+    c.font = '500 ' + Math.max(12, W * 0.055) + 'px "Segoe Print", cursive, sans-serif';
+    var body = (data.message || 'Internship inquiry...').replace(/\s+/g, ' ').trim();
+    c.fillText(body.slice(0, 34), pad, H * 0.3 + 20);
+    if (body.length > 34) c.fillText(body.slice(34, 68), pad, H * 0.3 + 46);
+
+    c.font = '600 ' + Math.max(13, W * 0.062) + 'px "Segoe Print", cursive, sans-serif';
+    c.textAlign = 'right';
+    c.fillText('— ' + (data.company || 'Company').toUpperCase(), W - pad, H - pad * 1.25);
+    c.font = '500 ' + Math.max(9, W * 0.032) + 'px ui-monospace, monospace';
+    c.fillStyle = 'rgba(30,30,40,.52)';
+    c.fillText(data.email || '', W - pad, H - pad * 0.65);
     c.textAlign = 'left';
   }
 
-  /* ---- Lightweight WebGL2 3D fold + flight (Khent obsidian/silver & Myka Crimson Noir) ---- */
+  /* ---- Lightweight WebGL2 3D fold + flight (exact paper-plane.tsx silhouette) ---- */
   var VS = '#version 300 es\nin vec3 p; in vec2 uv; uniform mat4 mv; uniform mat4 pr; out vec2 vUv; out vec3 vP;\nvoid main(){ vUv = uv; vec4 w = mv * vec4(p,1.); vP = w.xyz; gl_Position = pr * w; }';
-  var FS_KHENT = '#version 300 es\nprecision mediump float; in vec2 vUv; in vec3 vP; uniform sampler2D tx; uniform float fade; out vec4 o;\nvoid main(){ vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); float d = abs(dot(n, normalize(vec3(-.5,.45,.74)))); float sh = .65 + .42 * d; vec3 c = gl_FrontFacing ? texture(tx, vUv).rgb * sh : vec3(.78,.81,.86) * (.55 + .45 * d); o = vec4(c, fade); }';
-  var FS_MYKA = '#version 300 es\nprecision mediump float; in vec2 vUv; in vec3 vP; uniform sampler2D tx; uniform float fade; out vec4 o;\nvoid main(){ vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); float d = abs(dot(n, normalize(vec3(-.5,.45,.74)))); float sh = .68 + .42 * d; vec3 c = gl_FrontFacing ? texture(tx, vUv).rgb * sh : mix(vec3(.45,.04,.16), vec3(.96,.24,.44), d); o = vec4(c, fade); }';
+  var FS = '#version 300 es\nprecision mediump float; in vec2 vUv; in vec3 vP; uniform sampler2D tx; uniform float fade; out vec4 o;\nvoid main(){ vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); vec3 L = normalize(vec3(-.55,.35,.76)); float d = abs(dot(n, L)); float sh = .60 + .44 * d + .06 * pow(d, 20.); vec3 c = gl_FrontFacing ? texture(tx, vUv).rgb : vec3(.958,.948,.93); o = vec4(c * sh, fade); }';
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function clamp01(t) { return Math.max(0, Math.min(1, t)); }
@@ -356,12 +347,12 @@
     function mkSh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
     var pg = gl.createProgram();
     gl.attachShader(pg, mkSh(gl.VERTEX_SHADER, VS));
-    gl.attachShader(pg, mkSh(gl.FRAGMENT_SHADER, theme === 'myka' ? FS_MYKA : FS_KHENT));
+    gl.attachShader(pg, mkSh(gl.FRAGMENT_SHADER, FS));
     gl.linkProgram(pg);
     gl.useProgram(pg);
 
-    var W = Math.min(260, Math.max(190, rect.width * 0.62));
-    var H = Math.round(W * 1.32);
+    var W = Math.min(280, Math.max(210, Math.min(vw * 0.62, 280)));
+    var H = Math.round(W * (560 / 440));
     var P = buildPlane(W, H);
     var pos = new Float32Array(P.count * 3);
     var pb = gl.createBuffer(), ub = gl.createBuffer(), ib = gl.createBuffer();
@@ -427,10 +418,10 @@
       var tl = ease(span(T.tilt, s));
       var ln = span(T.launch, s);
       var zOut = ease(clamp01(s / 0.45));
-      var pitch = (-44 * Math.PI) / 180 * tl;
-      var yaw = (-32 * Math.PI) / 180 * tl;
-      var roll = (18 * Math.PI) / 180 * tl + Math.sin(s * 6) * 0.14 * ln * (1 - ln) * 4;
-      var k = 1.0 - 0.12 * tl;
+      var pitch = (-58 * Math.PI) / 180 * tl;
+      var yaw = (-38 * Math.PI) / 180 * tl;
+      var roll = Math.sin(s * 7) * 0.16 * ln * (1 - ln) * 4 - (6 * Math.PI) / 180 * tl;
+      var k = 1 - 0.12 * tl;
       var lift = 0;
       var dist = ln < 0.14
         ? -36 * Math.sin((ln / 0.14) * Math.PI * 0.5)
