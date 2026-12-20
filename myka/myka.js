@@ -98,7 +98,7 @@
       const rawMsg = form.message.value.trim();
       if (!company) { status.style.color = '#FDA4AF'; status.textContent = 'Please enter your company name.'; form.company.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.style.color = '#FDA4AF'; status.textContent = 'Please enter a valid email.'; form.email.focus(); return; }
-      if (!rawMsg) { status.style.color = '#FDA4AF'; status.textContent = 'Please write a message.'; form.message.focus(); return; }
+      if (!rawMsg || rawMsg.length < 20) { status.style.color = '#FDA4AF'; status.textContent = 'Please write at least 20 characters in your message.'; form.message.focus(); return; }
       const message = fb ? `Facebook: ${fb}\n\n${rawMsg}` : rawMsg;
       const btn = form.querySelector('button[type="submit"]');
       const label = btn.querySelector('span');

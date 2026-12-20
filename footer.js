@@ -79,7 +79,7 @@
     var co=f.company?f.company.value.trim():'',em=f.email.value.trim(),fb=f.facebook?f.facebook.value.trim():'',rawMsg=f.message.value.trim();
     if(!co){err.style.color='#fca5a5';err.textContent='Please enter your company name.';f.company.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.style.color='#fca5a5';err.textContent='Please enter a valid email.';f.email.focus();return}
-    if(!rawMsg){err.style.color='#fca5a5';err.textContent='Please write a message.';f.message.focus();return}
+    if(!rawMsg||rawMsg.length<20){err.style.color='#fca5a5';err.textContent='Please write at least 20 characters in your message.';f.message.focus();return}
     var msg=fb?'Facebook: '+fb+'\n\n'+rawMsg:rawMsg;
     var btn=f.querySelector('.ft-send'),lab=btn.lastChild;btn.disabled=true;var prev=lab.textContent;lab.textContent='Processing...';err.textContent='';
     fetch('https://wszebusbgqmowertoxbv.supabase.co/rest/v1/ojt_inquiries',{
