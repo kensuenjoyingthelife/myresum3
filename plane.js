@@ -329,8 +329,7 @@
 
   /* ---- WebGL2 3D fold + flight ---- */
   var VS = '#version 300 es\nin vec3 p; in vec2 uv; uniform mat4 mv; uniform mat4 pr; out vec2 vUv; out vec3 vP;\nvoid main(){ vUv = uv; vec4 w = mv * vec4(p,1.); vP = w.xyz; gl_Position = pr * w; }';
-  var FS_KHENT = '#version 300 es\nprecision highp float; in vec2 vUv; in vec3 vP; uniform sampler2D tx; uniform float fade; out vec4 o;\nvoid main(){ vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); vec3 L = normalize(vec3(-.55,.35,.76)); float d = abs(dot(n, L)); float sh = .62 + .42 * d + .08 * pow(d, 26.); vec3 c = gl_FrontFacing ? texture(tx, vUv).rgb : vec3(.14,.15,.18); o = vec4(c * sh, fade); }';
-  var FS_MYKA = '#version 300 es\nprecision highp float; in vec2 vUv; in vec3 vP; uniform sampler2D tx; uniform float fade; out vec4 o;\nvoid main(){ vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); vec3 L = normalize(vec3(-.55,.35,.76)); float d = abs(dot(n, L)); float sh = .62 + .42 * d + .08 * pow(d, 26.); vec3 c = gl_FrontFacing ? texture(tx, vUv).rgb : vec3(.22,.06,.11); o = vec4(c * sh, fade); }';
+  var FS_METAL = '#version 300 es\nprecision highp float; in vec2 vUv; in vec3 vP; uniform sampler2D tx; uniform float fade; uniform float metal; out vec4 o;\nvoid main(){ vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); vec3 V = normalize(-vP); vec3 L1 = normalize(vec3(-.45,.55,.72)); vec3 L2 = normalize(vec3(.6,-.35,.65)); float d1 = abs(dot(n, L1)); float d2 = abs(dot(n, L2)); float spec = pow(max(0., abs(dot(n, normalize(L1 + V)))), 18.) * .85 + pow(d2, 10.) * .35; float rim = pow(1. - abs(dot(n, V)), 2.2) * .55; vec3 cardCol = texture(tx, vUv).rgb * (.65 + .4 * d1); vec3 silverFront = vec3(.16,.18,.22) + vec3(.78,.82,.88) * (d1 * .72 + spec + rim); vec3 silverBack = vec3(.28,.31,.36) + vec3(.76,.79,.84) * (d1 * .65 + d2 * .25 + spec + rim * .8); vec3 c = gl_FrontFacing ? mix(cardCol, silverFront, metal * .85) : mix(silverBack * .85, silverBack, metal); o = vec4(c, fade); }';
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function clamp01(t) { return Math.max(0, Math.min(1, t)); }
@@ -356,7 +355,7 @@
     function mkSh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
     var pg = gl.createProgram();
     gl.attachShader(pg, mkSh(gl.VERTEX_SHADER, VS));
-    gl.attachShader(pg, mkSh(gl.FRAGMENT_SHADER, theme === 'myka' ? FS_MYKA : FS_KHENT));
+    gl.attachShader(pg, mkSh(gl.FRAGMENT_SHADER, FS_METAL));
     gl.linkProgram(pg);
     gl.useProgram(pg);
 
@@ -392,6 +391,7 @@
     var uMv = gl.getUniformLocation(pg, 'mv');
     var uPr = gl.getUniformLocation(pg, 'pr');
     var uFade = gl.getUniformLocation(pg, 'fade');
+    var uMetal = gl.getUniformLocation(pg, 'metal');
     gl.uniformMatrix4fv(uPr, false, pr);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
@@ -402,7 +402,7 @@
     var cy0 = vh / 2 - (rect.top + H / 2);
     var tc = trail.getContext('2d');
     var pts = [];
-    var trailRgb = theme === 'myka' ? '255,90,130' : '220,228,240';
+    var trailRgb = theme === 'myka' ? '255,140,170' : '235,240,248';
 
     var T = { f1: [0.08, 0.55], f2: [0.58, 1.02], f3: [1.05, 1.45], f4: [1.48, 1.82], tilt: [0.95, 1.82], launch: [1.95, 3.05] };
     function span(r, s) { return clamp01((s - r[0]) / (r[1] - r[0])); }
@@ -427,18 +427,19 @@
       var pitch = (-58 * Math.PI) / 180 * tl;
       var yaw = (-38 * Math.PI) / 180 * tl;
       var roll = Math.sin(s * 7) * 0.16 * ln * (1 - ln) * 4 - (6 * Math.PI) / 180 * tl;
-      var k = 1 - 0.12 * tl;
-      var lift = -H * 0.22 * tl;
+      var k = 1 - 0.48 * tl;
+      var lift = -H * 0.08 * tl;
       var dist = ln < 0.14
-        ? -50 * Math.sin((ln / 0.14) * Math.PI * 0.5)
-        : -50 + Math.pow((ln - 0.14) / 0.86, 2.2) * Math.max(vw, vh) * 2.4;
+        ? -45 * Math.sin((ln / 0.14) * Math.PI * 0.5)
+        : -45 + Math.pow((ln - 0.14) / 0.86, 2.2) * Math.max(vw, vh) * 2.4;
       var rot = mul(rz(yaw), mul(rx(pitch), ry(roll)));
       var dir = xf(rot, [0, 1, 0]);
-      var base = tr(cx0 + dir[0] * dist, cy0 + dir[1] * dist, dir[2] * dist);
+      var base = tr(cx0 * (1 - 0.6 * tl) + dir[0] * dist, cy0 * (1 - 0.6 * tl) + dir[1] * dist, dir[2] * dist);
       var model = mul(base, mul(rot, mul(sc(k), tr(0, lift / k, 0))));
       var mv = mul(view, model);
       gl.uniformMatrix4fv(uMv, false, mv);
       gl.uniform1f(uFade, 1 - clamp01((ln - 0.85) / 0.15));
+      gl.uniform1f(uMetal, ease(clamp01(s / 1.45)));
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, P.idx.length, gl.UNSIGNED_SHORT, 0);
